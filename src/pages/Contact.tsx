@@ -11,7 +11,9 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import MagneticButton from "../components/MagneticButton";
+import SectionHeading from "../components/SectionHeading";
 
 const CONTACT_SOCIAL_LINKS = [
   { id: "google", href: "https://maps.app.goo.gl/JETN7PRoGTP8uMU79", label: "Google Maps", Icon: Globe },
@@ -190,16 +192,20 @@ export default function Contact() {
   }, []);
 
   return (
-    <div className="relative z-10 pb-20">
+    <div className="pt-28 md:pt-32 pb-20 relative z-10">
+      {/* Ambient background blur orbs */}
+      <div className="absolute top-0 left-1/4 w-[700px] h-[700px] bg-cyan-500/10 blur-[180px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-blue-600/10 blur-[160px] rounded-full pointer-events-none -z-10" />
+
       {/* Hero: full viewport, phrase big and centered */}
       <section
         ref={heroRef}
         className="min-h-[100vh] flex flex-col items-center justify-center text-center px-6 py-24 container mx-auto"
       >
         <div className={`${heroVisible ? "contact-hero-visible" : "contact-hero-hidden"}`}>
-          <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-8xl font-bold text-white mb-6 md:mb-8 leading-tight max-w-6xl mx-auto" >
+          <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-8xl font-display font-extrabold text-white mb-6 md:mb-8 leading-tight max-w-6xl mx-auto">
             Let's Build the <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">
+            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
               Future Together
             </span>
           </h1>
@@ -207,8 +213,8 @@ export default function Contact() {
             Partner with Inventech to create intelligent, scalable, and
             future-ready digital solutions.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 sm:gap-6 mt-10 md:mt-12 max-w-sm sm:max-w-none mx-auto" >
-            <button
+          <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 sm:gap-6 mt-10 md:mt-12 max-w-sm sm:max-w-none mx-auto">
+            <MagneticButton
               onClick={() => {
                 const el = document.getElementById("contact-form");
                 if (el) {
@@ -217,11 +223,12 @@ export default function Contact() {
                   window.scrollTo({ top: pos, behavior: "smooth" });
                 }
               }}
-              className="w-full sm:w-auto bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white px-10 py-4 font-bold transition-all shadow-xl shadow-teal-600/20 hover:shadow-teal-600/30 active:scale-95 hover:scale-105"
+              variant="primary"
+              className="!w-full sm:!w-auto !px-10 !py-4"
             >
-              Get in Touch
-            </button>
-            <button
+              <span>Get in Touch</span>
+            </MagneticButton>
+            <MagneticButton
               onClick={() => {
                 const el = document.getElementById("contact-form");
                 if (el) {
@@ -230,29 +237,30 @@ export default function Contact() {
                   window.scrollTo({ top: pos, behavior: "smooth" });
                 }
               }}
-              className="w-full sm:w-auto border border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 px-10 py-4 font-bold transition-all active:scale-95"
+              variant="secondary"
+              className="!w-full sm:!w-auto !px-10 !py-4"
             >
-              Book a Free Consultation
-            </button>
+              <span>Book a Free Consultation</span>
+            </MagneticButton>
           </div>
         </div>
       </section>
 
       {/* Main Grid: Form + Contact Info */}
-      <section className="container mx-auto px-6 mb-16 max-w-6xl pt-16 md:pt-24" style={{marginTop: '-120px'}}>
+      <section className="container mx-auto px-6 mb-16 max-w-6xl pt-16 md:pt-24">
         <div className="grid lg:grid-cols-2 gap-8 items-stretch">
           {/* Form Side - Get in Touch */}
           <div
             ref={formRef}
             id="contact-form"
-            className={`bg-white/5 border border-white/10 p-8 md:p-10 backdrop-blur-md shadow-2xl relative overflow-hidden group rounded-xl h-full ${formVisible ? "contact-form-visible" : "contact-form-hidden"}`}
+            className={`rounded-2xl bg-navy-950/70 border border-white/10 backdrop-blur-xl p-8 md:p-10 shadow-2xl relative overflow-hidden group h-full ${formVisible ? "contact-form-visible" : "contact-form-hidden"}`}
           >
-            <div className="absolute -top-24 -left-24 w-64 h-64 bg-teal-600/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow" />
-            <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-cyan-400/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow-delayed" />
-            <div className="absolute inset-0 bg-gradient-to-r from-teal-500/0 via-cyan-500/0 to-teal-500/0 group-hover:from-teal-500/20 group-hover:via-cyan-500/20 group-hover:to-teal-500/20 transition-all duration-500 pointer-events-none z-0" />
+            <div className="absolute -top-24 -left-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow" />
+            <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow-delayed" />
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-blue-500/0 to-cyan-500/0 group-hover:from-cyan-500/5 group-hover:via-blue-500/5 group-hover:to-cyan-500/5 transition-all duration-500 pointer-events-none z-0" />
 
             <div className="relative z-10">
-              <h2 className="text-3xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">
+              <h2 className="text-3xl font-display font-extrabold text-white mb-4 group-hover:text-cyan-400 transition-colors">
                 Get in Touch
               </h2>
               <p className="text-gray-400 mb-6 group-hover:text-gray-300 transition-colors">
@@ -267,8 +275,8 @@ export default function Contact() {
                     placeholder="Full Name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full bg-navy-900/50 border p-3 text-white focus:ring-1 outline-none transition-all ${
-                      errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500/50" : "border-white/10 focus:border-teal-500 focus:ring-teal-500/50"
+                    className={`w-full bg-white/5 border px-5 py-4 text-white placeholder-gray-400 focus:outline-none focus:bg-white/10 transition-all rounded ${
+                      errors.name ? "border-red-500 focus:border-red-500" : "border-cyan-400/25 focus:border-cyan-400/50"
                     }`}
                   />
                   {errors.name && <span className="text-red-400 text-sm">{errors.name}</span>}
@@ -280,7 +288,7 @@ export default function Contact() {
                     placeholder="Company Name"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full bg-navy-900/50 border border-white/10 p-3 text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500/50 transition-all outline-none"
+                    className="w-full bg-white/5 border border-cyan-400/25 px-5 py-4 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all rounded"
                   />
                 </div>
                 <div className="space-y-1">
@@ -290,8 +298,8 @@ export default function Contact() {
                     placeholder="Work Email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full bg-navy-900/50 border p-3 text-white focus:ring-1 outline-none transition-all ${
-                      errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500/50" : "border-white/10 focus:border-teal-500 focus:ring-teal-500/50"
+                    className={`w-full bg-white/5 border px-5 py-4 text-white placeholder-gray-400 focus:outline-none focus:bg-white/10 transition-all rounded ${
+                      errors.email ? "border-red-500 focus:border-red-500" : "border-cyan-400/25 focus:border-cyan-400/50"
                     }`}
                   />
                   {errors.email && <span className="text-red-400 text-sm">{errors.email}</span>}
@@ -303,18 +311,18 @@ export default function Contact() {
                     placeholder="Phone (Optional)"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full bg-navy-900/50 border border-white/10 p-3 text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500/50 transition-all outline-none"
+                    className="w-full bg-white/5 border border-cyan-400/25 px-5 py-4 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all rounded"
                   />
                 </div>
 
                 <div className="space-y-1 relative" ref={dropdownRef}>
                   <div
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className={`w-full bg-navy-900/50 border p-3 text-white cursor-pointer flex items-center justify-between transition-all outline-none ${
-                      errors.inquiry ? "border-red-500" : "border-white/10 focus:border-teal-500"
+                    className={`w-full bg-white/5 border px-5 py-4 text-white cursor-pointer flex items-center justify-between transition-all rounded ${
+                      errors.inquiry ? "border-red-500" : "border-cyan-400/25 focus:border-cyan-400/50"
                     }`}
                   >
-                    <span className={formData.inquiry ? "text-white" : "text-gray-500"}>
+                    <span className={formData.inquiry ? "text-white" : "text-gray-400"}>
                       {getInquiryLabel(formData.inquiry)}
                     </span>
                     <ChevronDown className={`w-5 h-5 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
@@ -345,8 +353,8 @@ export default function Contact() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    className={`w-full bg-navy-900/50 border p-3 text-white focus:ring-1 outline-none resize-none transition-all ${
-                      errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500/50" : "border-white/10 focus:border-teal-500 focus:ring-teal-500/50"
+                    className={`w-full bg-white/5 border px-5 py-4 text-white placeholder-gray-400 focus:outline-none focus:bg-white/10 resize-none transition-all rounded ${
+                      errors.message ? "border-red-500 focus:border-red-500" : "border-cyan-400/25 focus:border-cyan-400/50"
                     }`}
                   />
                   {errors.message && <span className="text-red-400 text-sm">{errors.message}</span>}
@@ -355,7 +363,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-4 transition-all shadow-xl shadow-teal-600/20 hover:shadow-teal-600/30 flex items-center justify-center gap-3 group active:scale-95 hover:scale-[1.02]"
+                  className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/30 border border-cyan-400/30 hover:border-cyan-400/60 flex items-center justify-center gap-3 group active:scale-95 hover:scale-[1.02] rounded"
                 >
                   {isSubmitting ? "Sending..." : "Submit Inquiry"}{" "}
                   <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -367,14 +375,14 @@ export default function Contact() {
           {/* Contact Information */}
           <div
             ref={infoRef}
-            className={`bg-white/5 border border-white/10 p-8 md:p-10 backdrop-blur-md shadow-2xl relative overflow-hidden group rounded-xl h-full ${infoVisible ? "contact-info-visible" : "contact-info-hidden"}`}
+            className={`rounded-2xl bg-navy-950/70 border border-white/10 backdrop-blur-xl p-8 md:p-10 shadow-2xl relative overflow-hidden group h-full ${infoVisible ? "contact-info-visible" : "contact-info-hidden"}`}
           >
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-400/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow" />
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-teal-600/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow-delayed" />
-            <div className="absolute inset-0 bg-gradient-to-r from-teal-500/0 via-cyan-500/0 to-teal-500/0 group-hover:from-teal-500/20 group-hover:via-cyan-500/20 group-hover:to-teal-500/20 transition-all duration-500 pointer-events-none z-0" />
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow" />
+            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none animate-pulse-slow-delayed" />
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-blue-500/0 to-cyan-500/0 group-hover:from-cyan-500/5 group-hover:via-blue-500/5 group-hover:to-cyan-500/5 transition-all duration-500 pointer-events-none z-0" />
 
             <div id="contact-info" className="relative z-10">
-              <h2 className="text-3xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">
+              <h2 className="text-3xl font-display font-extrabold text-white mb-4 group-hover:text-cyan-400 transition-colors">
                 Contact <br /> Information
               </h2>
 
@@ -463,40 +471,38 @@ export default function Contact() {
 
       {/* Global Locations */}
       <section id="global-location" className="container mx-auto px-6 mb-24">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">
-            GLOBAL LOCATIONS
-          </h2>
-          <div className="w-32 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto mt-4 animate-underline-slide" />
-        </div>
+        <SectionHeading
+          title="GLOBAL"
+          titleAccent="LOCATIONS"
+        />
         <div className="grid md:grid-cols-3 gap-8">
           {[
             { city: "Bangalore", img: "/Vidhanasoudha.jpeg" },
             { city: "Hyderabad", img: "/hyderabad.jpg" },
             { city: "USA", img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&q=80&w=800" },
           ].map((loc, idx) => (
-            <div key={idx} className="relative h-72 group overflow-hidden border border-white/10 shadow-2xl rounded-xl">
+            <div key={idx} className="relative h-72 group overflow-hidden border border-white/10 shadow-2xl rounded-2xl">
               <img
                 src={loc.img}
                 alt={loc.city}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-center pb-6 p-6">
-                <h3 className="text-2xl font-bold text-white tracking-wider">{loc.city}</h3>
+                <h3 className="text-2xl font-display font-extrabold text-white tracking-wider">{loc.city}</h3>
               </div>
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-cyan-400/50 transition-colors duration-300 rounded-xl" />
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-cyan-400/50 transition-colors duration-300 rounded-2xl" />
             </div>
           ))}
         </div>
       </section>
 
       {/* Global Presence Map */}
-      <section className="container mx-auto px-6 mb-24 text-center">
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold text-white">GLOBAL PRESENCE</h2>
-          <div className="w-32 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto mt-4 animate-underline-slide" />
-        </div>
-        <div className="max-w-5xl mx-auto h-[450px] border border-white/20 shadow-2xl shadow-cyan-500/10 rounded-xl overflow-hidden relative">
+      <section className="container mx-auto px-6 mb-24">
+        <SectionHeading
+          title="GLOBAL"
+          titleAccent="PRESENCE"
+        />
+        <div className="max-w-5xl mx-auto h-[450px] border border-white/20 shadow-2xl shadow-cyan-500/10 rounded-2xl overflow-hidden relative">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.776422283723!2d77.5812136750756!3d12.92208648738876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae159fe670b09b%3A0xc6b798d8e0cbfdcd!2sInvenTech%20Info%20Solutions%20Pvt%20Ltd.!5e0!3m2!1sen!2sin!4v1770287512471!5m2!1sen!2sin"
             width="100%"
@@ -509,23 +515,25 @@ export default function Contact() {
             title="Inventech Office Location"
           />
         </div>
-        <div className="w-24 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto mt-10" />
       </section>
 
       {/* CTA */}
-      <section ref={ctaRef} className="container mx-auto px-6 mb-20 text-center">
-        <div className={`bg-white/5 border border-white/10 p-16 md:p-24 relative overflow-hidden backdrop-blur-xl group ${ctaVisible ? "contact-cta-visible" : "contact-cta-hidden"}`}>
-          <div className="absolute inset-0 bg-gradient-to-r from-teal-600/5 via-cyan-500/5 to-teal-600/5 mix-blend-overlay group-hover:from-teal-600/10 group-hover:via-cyan-500/10 group-hover:to-teal-600/10 transition-all duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-r from-teal-500/0 via-cyan-500/0 to-teal-500/0 group-hover:from-teal-500/10 group-hover:via-cyan-500/10 group-hover:to-teal-500/10 transition-all duration-500 pointer-events-none" />
-          <div className="relative z-10">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 group-hover:text-cyan-400 transition-colors">
+      <section ref={ctaRef} className="container mx-auto px-6 mb-20">
+        <div className={`rounded-2xl bg-navy-950/70 border border-white/10 backdrop-blur-xl p-16 md:p-24 relative overflow-hidden group ${ctaVisible ? "contact-cta-visible" : "contact-cta-hidden"}`}>
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-600/5 via-blue-500/5 to-cyan-600/5 mix-blend-overlay group-hover:from-cyan-600/10 group-hover:via-blue-500/10 group-hover:to-cyan-600/10 transition-all duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-blue-500/0 to-cyan-500/0 group-hover:from-cyan-500/10 group-hover:via-blue-500/10 group-hover:to-cyan-500/10 transition-all duration-500 pointer-events-none" />
+          <div className="relative z-10 text-center">
+            <h2 className="text-3xl md:text-5xl font-display font-extrabold text-white mb-8 group-hover:text-cyan-400 transition-colors">
               Looking to collaborate or join our AI-driven team?
             </h2>
             <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto group-hover:text-gray-200 transition-colors">
               Discover opportunities to grow with us or partner for innovative solutions.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 sm:gap-6 flex-wrap max-w-sm sm:max-w-none mx-auto">
-              <Link
+              <MagneticButton to="/culture" variant="primary" className="!w-full sm:!w-auto !px-10 !py-4">
+                <span>Explore Careers</span>
+              </MagneticButton>
+              <MagneticButton
                 to="/contact#contact-form"
                 onClick={(e) => {
                   if (location.pathname === "/contact") {
@@ -538,10 +546,11 @@ export default function Contact() {
                     }
                   }
                 }}
-                className="w-full sm:w-auto text-center border border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 text-white px-10 py-4 font-bold transition-all backdrop-blur-md active:scale-95"
+                variant="secondary"
+                className="!w-full sm:!w-auto !px-10 !py-4"
               >
                 Partner with Us
-              </Link>
+              </MagneticButton>
             </div>
           </div>
         </div>

@@ -1,128 +1,168 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const metrics = [
-  { value: "4M+", label: "Citizens impacted through GovTech systems", numeric: 4, suffix: "M+", multiplier: 1000000 },
-  { value: "70%", label: "Operational efficiency improvement for clients", numeric: 70, suffix: "%", multiplier: 1 },
-  { value: "30+", label: "Projects executed local & globally", numeric: 30, suffix: "+", multiplier: 1 },
-  { value: "600+", label: "Skilled Talent Pool for Managed Service Offering", numeric: 600, suffix: "+", multiplier: 1 },
+gsap.registerPlugin(ScrollTrigger);
+
+interface MetricItem {
+  numeric: number;
+  suffix: string;
+  prefix?: string;
+  label: string;
+  sublabel: string;
+  progress: number;
+}
+
+const verifiedMetrics: MetricItem[] = [
+  {
+    numeric: 4,
+    suffix: "M+",
+    label: "Citizens impacted through GovTech systems",
+    sublabel: "Across statewide GovTech and public welfare portals",
+    progress: 92,
+  },
+  {
+    numeric: 70,
+    suffix: "%",
+    label: "Operational efficiency improvement for clients",
+    sublabel: "Average cycle time reduction for enterprise clients",
+    progress: 85,
+  },
+  {
+    numeric: 30,
+    suffix: "+",
+    label: "Projects executed local & globally",
+    sublabel: "Successfully executed locally and across international markets",
+    progress: 78,
+  },
+  {
+    numeric: 600,
+    suffix: "+",
+    label: "Skilled Talent Pool for Managed Service Offering",
+    sublabel: "Engineers, cloud architects & domain consultants deployed",
+    progress: 95,
+  },
 ];
 
 export default function Metrics() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [animationKey, setAnimationKey] = useState(0);
-  const [counters, setCounters] = useState<number[]>([0, 0, 0, 0]);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const animationTimersRef = useRef<ReturnType<typeof setInterval>[]>([]);
+  const countersRef = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Clear any existing timers
-            animationTimersRef.current.forEach(timer => clearInterval(timer));
-            animationTimersRef.current = [];
-            
-            setIsVisible(false);
-            // Reset counters
-            setCounters([0, 0, 0, 0]);
-            
-            // Force re-render to restart animation
-            setTimeout(() => {
-              setAnimationKey(prev => prev + 1);
-              setIsVisible(true);
-              
-              // Start counter animations for each metric
-              metrics.forEach((metric, idx) => {
-                const duration = 2000; // 2 seconds
-                const steps = 60;
-                const increment = metric.numeric / steps;
-                const stepDuration = duration / steps;
-                
-                let currentStep = 0;
-                const timer = setInterval(() => {
-                  currentStep++;
-                  setCounters(prev => {
-                    const newCounters = [...prev];
-                    const newValue = Math.min(increment * currentStep, metric.numeric);
-                    newCounters[idx] = newValue;
-                    return newCounters;
-                  });
-                  
-                  if (currentStep >= steps) {
-                    clearInterval(timer);
-                    setCounters(prev => {
-                      const newCounters = [...prev];
-                      newCounters[idx] = metric.numeric;
-                      return newCounters;
-                    });
-                    // Remove timer from ref
-                    animationTimersRef.current = animationTimersRef.current.filter(t => t !== timer);
-                  }
-                }, stepDuration);
-                
-                animationTimersRef.current.push(timer);
-              });
-            }, 50);
-          } else {
-            setIsVisible(false);
-            // Clear timers when section is not visible
-            animationTimersRef.current.forEach(timer => clearInterval(timer));
-            animationTimersRef.current = [];
-          }
-        });
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "0px 0px -50px 0px",
-      }
-    );
+    const ctx = gsap.context(() => {
+      // Trigger counter roll-ups when section enters viewport
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top 75%",
+        once: true,
+        onEnter: () => {
+          verifiedMetrics.forEach((metric, idx) => {
+            const el = countersRef.current[idx];
+            if (!el) return;
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+            const targetObj = { val: 0 };
+            gsap.to(targetObj, {
+              val: metric.numeric,
+              duration: 2.2,
+              ease: "power2.out",
+              onUpdate: () => {
+                el.innerText = `${Math.floor(targetObj.val)}${metric.suffix}`;
+              },
+            });
+          });
 
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-      // Cleanup timers on unmount
-      animationTimersRef.current.forEach(timer => clearInterval(timer));
-      animationTimersRef.current = [];
-    };
+          // Animate progress bars
+          gsap.from(".metric-progress-fill", {
+            width: "0%",
+            duration: 1.8,
+            ease: "power3.out",
+            stagger: 0.15,
+          });
+        },
+      });
+
+      // Card entrance animation
+      gsap.fromTo(
+        ".metric-counter-card",
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-8 md:py-20 container mx-auto px-6 relative z-10">
-      <div className="text-center relative z-10 mb-6 md:mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 md:mb-4">
-          Proof Through Metrics
-        </h2>
-        <p className="text-cyan-300 mb-8 md:mb-16 opacity-90 text-lg">
-          Measurable impact across digital transformation projects
-        </p>
+    <section ref={sectionRef} className="py-20 md:py-28 relative overflow-hidden" id="metrics">
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-cyan-500/10 blur-[160px] rounded-full pointer-events-none -z-10" />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {metrics.map((metric, idx) => (
+      <div className="container mx-auto max-w-7xl px-6 relative z-10">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Proof Through Metrics
+          </h2>
+          <p className="text-cyan-300 opacity-90 text-lg">
+            Measurable impact across digital transformation projects
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {verifiedMetrics.map((item, idx) => (
             <div
-              key={`${idx}-${animationKey}`}
-              className={`enhanced-metric-card p-8 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-xl border border-cyan-400/25 hover:bg-white/10 hover:border-cyan-400/50 transition-all group home-metric-card ${
-                isVisible
-                  ? idx < 2
-                    ? "metric-card-left-visible"
-                    : "metric-card-right-visible"
-                  : "metric-card-center-hidden"
-              }`}
-              style={isVisible ? { animationDelay: `${idx * 0.15}s` } : {}}
+              key={item.label}
+              className="metric-counter-card group rounded-2xl p-8 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,240,255,0.15)] flex flex-col justify-between relative overflow-hidden"
             >
-              {/* Animated gradient border on hover */}
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-sky-500/0 to-teal-500/0 group-hover:from-cyan-500/20 group-hover:via-sky-500/20 group-hover:to-teal-500/20 transition-all duration-500 pointer-events-none z-0"></div>
-              
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors relative z-10">
-                {`${Math.floor(counters[idx])}${metric.suffix}`}
+              {/* Dynamic hover gradient */}
+              <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/5 via-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400">
+                    Stat 0{idx + 1}
+                  </span>
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                </div>
+
+                {/* Animated Number Counter */}
+                <div className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-white tracking-tight mb-2 group-hover:text-cyan-300 transition-colors">
+                  <span
+                    ref={(el) => {
+                      countersRef.current[idx] = el;
+                    }}
+                  >
+                    0{item.suffix}
+                  </span>
+                </div>
+
+                <h3 className="text-base sm:text-lg font-bold text-gray-100 mb-2 leading-snug">
+                  {item.label}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-gray-400 leading-relaxed font-normal">
+                  {item.sublabel}
+                </p>
               </div>
-              <div className="text-sm text-cyan-200 group-hover:text-cyan-100 transition-colors relative z-10">
-                {metric.label}
+
+              {/* Progress Indicator */}
+              <div className="mt-6 pt-4 border-t border-white/10">
+                <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                  <div
+                    className="metric-progress-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"
+                    style={{ width: `${item.progress}%` }}
+                  />
+                </div>
               </div>
             </div>
           ))}

@@ -1,61 +1,98 @@
-import { Award, Star, ThumbsUp, Medal } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { Award, ShieldCheck, Medal, Star } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-type AwardItem = {
+gsap.registerPlugin(ScrollTrigger);
+
+export interface AwardPropItem {
   Icon: typeof Medal;
   text: string;
-};
+}
 
-const defaultItems: AwardItem[] = [
-  { Icon: Medal, text: "Government-approved IT Systems Partner" },
-  { Icon: Award, text: "Digital Innovation Recognition" },
-  { Icon: ThumbsUp, text: "ISO Certified" },
-  { Icon: Star, text: "AI Solution Architecture Excellence" },
+interface AwardsProps {
+  items?: AwardPropItem[];
+}
+
+const defaultAwardsData = [
+  {
+    icon: Medal,
+    title: "ISO Certified",
+  },
+  {
+    icon: Award,
+    title: "CMMI Certified",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Top Performer Award",
+  },
+  {
+    icon: Star,
+    title: "Star Partner Recognition",
+  },
 ];
 
-export default function Awards({ items = defaultItems }: { items?: AwardItem[] }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+export default function Awards({ items }: AwardsProps = {}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const displayItems = items || defaultAwardsData.map(d => ({ Icon: d.icon, text: d.title }));
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Toggle visibility based on intersection to trigger animation every time
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".award-badge-card",
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+    }, containerRef);
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={ref} className="container mx-auto px-6 py-8 md:py-20 text-center">
-      <h2 className="text-3xl font-bold mb-8 md:mb-16">Awards & Recognitions</h2>
+    <section ref={containerRef} className="py-20 md:py-28 relative overflow-hidden" id="awards">
+      <div className="container mx-auto max-w-7xl px-6 relative z-10">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold text-white mb-8 md:mb-16">
+            Awards & Recognitions
+          </h2>
+        </div>
 
-      <div className="flex flex-wrap justify-center gap-6 md:gap-12">
-        {items.map(({ Icon, text }, i) => (
-          <div
-            key={i}
-            className={`flex flex-col items-center gap-3 md:gap-4 bg-white/5 border border-cyan-400/25 p-5 md:p-8 w-48 hover:bg-white/10 hover:border-cyan-400/50 transition-all duration-700 transform group ${isVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-20"
-              }`}
-            style={{ transitionDelay: `${i * 100}ms` }}
-          >
-            <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white overflow-hidden shadow-lg shadow-teal-500/30">
-              <Icon
-                size={32}
-                className="transition-transform duration-700 ease-in-out group-hover:rotate-[360deg]"
-              />
-            </div>
-            <p className="font-semibold text-sm">{text}</p>
-          </div>
-        ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {displayItems.map((item) => {
+            const Icon = item.Icon;
+            return (
+              <div
+                key={item.text}
+                className="award-badge-card group rounded-2xl p-7 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_35px_rgba(0,240,255,0.15)] flex flex-col justify-between relative overflow-hidden text-center"
+              >
+                {/* Holographic light reflection */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/5 via-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+
+                <div className="flex flex-col items-center gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 text-white flex items-center justify-center group-hover:scale-110 group-hover:rotate-[360deg] transition-all duration-700 shadow-lg shadow-teal-500/30">
+                    <Icon className="w-8 h-8" />
+                  </div>
+
+                  <p className="font-semibold text-sm text-white">
+                    {item.text}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -1,102 +1,102 @@
-import { ShieldCheck, TrendingUp, Users, Cpu } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useEffect } from "react";
+import { Cpu, ShieldCheck, Users2, TrendingUp } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const reasons = [
+gsap.registerPlugin(ScrollTrigger);
+
+const differentiators = [
   {
-    icon: <Cpu size={24} />,
+    icon: Cpu,
     title: "AI-Powered Strategic Expertise",
     desc: "Predict trends, reduce risks, and make smarter business decisions with real-time market intelligence.",
   },
   {
-    icon: <ShieldCheck size={24} />,
+    icon: ShieldCheck,
     title: "Industry-Proven Technology Leadership",
     desc: "Powered by 15+ years delivering outcomes for government and enterprise sectors.",
   },
   {
-    icon: <Users size={24} />,
+    icon: Users2,
     title: "Human + Machine Intelligence",
     desc: "Consultants embedded with AI decision systems for aligned, adaptive growth.",
   },
   {
-    icon: <TrendingUp size={24} />,
+    icon: TrendingUp,
     title: "Impact At Scale",
     desc: "From experimentation to enterprise rollout, we deliver measurable transformation.",
   },
 ];
 
 export default function WhyPartner() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [animationKey, setAnimationKey] = useState(0);
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(false);
-            // Force re-render to restart animation
-            setTimeout(() => {
-              setAnimationKey(prev => prev + 1);
-              setIsVisible(true);
-            }, 50);
-          } else {
-            setIsVisible(false);
-          }
-        });
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "0px 0px -50px 0px",
-      }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".why-card-item",
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
+        }
+      );
+    }, containerRef);
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-8 md:py-16 container mx-auto px-6">
-      <div className="text-center mb-6 md:mb-12">
-        <h2 className="text-3xl md:text-5xl font-bold text-white mb-2 md:mb-4">
-          Why Partner With Us
-        </h2>
-      </div>
+    <section ref={containerRef} className="py-20 md:py-28 relative overflow-hidden bg-navy-950/40 border-y border-white/5">
+      {/* Background cyber grid */}
+      <div className="absolute inset-0 bg-[radial-gradient(#00f0ff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
-      <div className="grid md:grid-cols-4 gap-6">
-        {reasons.map((item, idx) => (
-          <div
-            key={`${idx}-${animationKey}`}
-            className={`enhanced-partner-card bg-white/2 border border-cyan-400/25 p-8 hover:bg-white/5 hover:border-cyan-400/50 transition-all text-left group backdrop-blur-xl relative overflow-hidden home-partner-card ${
-              isVisible
-                ? "partner-card-left-visible"
-                : "partner-card-left-hidden"
-            }`}
-            style={isVisible ? { animationDelay: `${idx * 0.3}s` } : {}}
-          >
-            {/* Animated gradient border on hover */}
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-sky-500/0 to-teal-500/0 group-hover:from-cyan-500/20 group-hover:via-sky-500/20 group-hover:to-teal-500/20 transition-all duration-500 pointer-events-none z-0"></div>
-            
-            <div className="bg-gradient-to-br from-cyan-500/20 to-teal-600/20 w-12 h-12 flex items-center justify-center text-cyan-300 mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 shadow-lg shadow-cyan-500/20 border border-cyan-500/30 relative z-10 home-partner-icon">
-              <div className="group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
-                {item.icon}
+      <div className="container mx-auto max-w-7xl px-6 relative z-10">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Why Partner With Us
+          </h2>
+        </div>
+
+        {/* 4 Pillars Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {differentiators.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="why-card-item group rounded-2xl p-7 bg-navy-950/80 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,0,0,0.5)] flex flex-col justify-between relative overflow-hidden"
+              >
+                {/* Subtle top gradient glow */}
+                <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-cyan-500/20 to-blue-500/10 opacity-50 pointer-events-none" />
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-cyan-400 group-hover:bg-cyan-400 group-hover:text-navy-950 transition-colors shadow-sm">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-display font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm text-gray-300 leading-relaxed font-normal">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
-            </div>
-            <h3 className="text-lg font-bold text-white mb-4 leading-tight group-hover:text-cyan-300 transition-colors relative z-10">
-              {item.title}
-            </h3>
-            <p className="text-sm text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors relative z-10">
-              {item.desc}
-            </p>
-          </div>
-        ))}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

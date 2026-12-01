@@ -278,7 +278,7 @@ export default function Culture() {
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight max-w-5xl">
           Where Innovation <br />
-          <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
             Meets People
           </span>
         </h1>
@@ -314,7 +314,7 @@ export default function Culture() {
             return (
               <div
                 key={val.title}
-                className="group rounded-2xl p-8 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(0,240,255,0.15)] flex flex-col justify-between"
+                className="group rounded-2xl p-8 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(103, 61, 230,0.15)] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -393,7 +393,7 @@ export default function Culture() {
             {[...teamQuotes, ...teamQuotes].map((t, idx) => (
               <div
                 key={`${t.name}-${idx}`}
-                className="w-[320px] sm:w-[360px] rounded-2xl p-7 bg-navy-950/90 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl shrink-0 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,240,255,0.15)]"
+                className="w-[320px] sm:w-[360px] rounded-2xl p-7 bg-navy-950/90 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl shrink-0 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_10px_30px_rgba(103, 61, 230,0.15)]"
               >
                 <div>
                   <div className="flex items-center gap-4 mb-4">
@@ -456,7 +456,7 @@ export default function Culture() {
 
       {/* CTA Section */}
       <section className="container mx-auto max-w-7xl px-6 py-12">
-        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(0,240,255,0.1)] relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(103, 61, 230,0.1)] relative overflow-hidden">
           <h2 className="text-2xl sm:text-4xl font-display font-bold text-white mb-4">
             Build the Future With Us.
           </h2>

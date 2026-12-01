@@ -57,7 +57,7 @@ export default function WhyPartner() {
   return (
     <section ref={containerRef} className="py-20 md:py-28 relative overflow-hidden bg-navy-950/40 border-y border-white/5">
       {/* Background cyber grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#00f0ff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#673de608_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-6 relative z-10">
         <div className="text-center mb-12">

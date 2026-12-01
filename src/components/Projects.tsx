@@ -124,7 +124,7 @@ export default function Projects() {
                 onClick={() => setActiveFilter(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
                   activeFilter === cat
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_15px_rgba(0,240,255,0.3)] font-semibold"
+                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_15px_rgba(103, 61, 230,0.3)] font-semibold"
                     : "text-gray-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
@@ -138,7 +138,7 @@ export default function Projects() {
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="featured-project-card group rounded-2xl bg-navy-950/70 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:shadow-[0_10px_40px_rgba(0,240,255,0.15)] flex flex-col"
+              className="featured-project-card group rounded-2xl bg-navy-950/70 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:shadow-[0_10px_40px_rgba(103, 61, 230,0.15)] flex flex-col"
             >
               <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden bg-black/40">
                 <img

@@ -30,7 +30,7 @@ export default function SectionHeading({
       <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white leading-tight">
         {title}{" "}
         {titleAccent && (
-          <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
             {titleAccent}
           </span>
         )}

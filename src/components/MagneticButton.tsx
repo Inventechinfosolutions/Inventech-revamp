@@ -36,7 +36,7 @@ export default function MagneticButton({
 
   const variantStyles = {
     primary:
-      "relative inline-flex items-center justify-center px-8 py-3.5 text-sm md:text-base font-semibold text-white overflow-hidden rounded-full border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-cyan-500/20 backdrop-blur-md shadow-[0_0_25px_rgba(0,240,255,0.25)] hover:shadow-[0_0_35px_rgba(0,240,255,0.45)] hover:border-cyan-300 transition-all duration-300 group",
+      "relative inline-flex items-center justify-center px-8 py-3.5 text-sm md:text-base font-semibold text-white overflow-hidden rounded-full border border-cyan-400/40 bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-cyan-500/20 backdrop-blur-md shadow-[0_0_25px_rgba(103, 61, 230,0.25)] hover:shadow-[0_0_35px_rgba(103, 61, 230,0.45)] hover:border-cyan-300 transition-all duration-300 group",
     secondary:
       "relative inline-flex items-center justify-center px-8 py-3.5 text-sm md:text-base font-semibold text-gray-200 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md hover:bg-white/[0.08] hover:text-white hover:border-white/30 transition-all duration-300 group",
     ghost:

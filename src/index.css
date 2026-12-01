@@ -4,7 +4,26 @@
 
 @layer base {
   body {
-    @apply bg-navy-900 text-white overflow-x-hidden;
+    @apply bg-black text-white overflow-x-hidden;
+  }
+}
+
+/* Hostinger-like mixed shade: black field + violet bloom */
+.hostinger-mixed-shade {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 110% 85% at 50% 120%, rgba(103, 61, 230, 0.72) 0%, rgba(71, 30, 167, 0.38) 28%, rgba(17, 12, 41, 0.2) 52%, transparent 72%),
+    radial-gradient(ellipse 60% 45% at 12% 80%, rgba(123, 102, 255, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 40% at 88% 70%, rgba(157, 153, 255, 0.2) 0%, transparent 58%),
+    radial-gradient(ellipse 80% 55% at 50% -5%, rgba(0, 0, 0, 0.95) 0%, transparent 60%),
+    linear-gradient(180deg, #000000 0%, #07040f 38%, #140b2e 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hostinger-mixed-shade {
+    background-image:
+      radial-gradient(ellipse 95% 70% at 50% 110%, rgba(103, 61, 230, 0.4) 0%, rgba(71, 30, 167, 0.2) 32%, transparent 68%),
+      linear-gradient(180deg, #000000 0%, #0a0618 50%, #110c29 100%);
   }
 }
 
@@ -582,7 +601,7 @@
     left: 0;
     width: 60%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, #22d3ee, #06b6d4, transparent);
+    background: linear-gradient(90deg, transparent, #9d99ff, #673de6, transparent);
     animation: underline-move-solid 2.5s infinite linear;
   }
 
@@ -681,6 +700,34 @@
   .animate-pulse-slow-delayed {
     animation: pulse-slow 6s ease-in-out infinite;
     animation-delay: 2s;
+  }
+
+  @keyframes mixed-shade-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  .mixed-shade-pulse {
+    animation: mixed-shade-pulse 8s ease-in-out infinite;
+  }
+
+  .mixed-shade-pulse-delayed {
+    animation: mixed-shade-pulse 8s ease-in-out infinite;
+    animation-delay: 2.5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mixed-shade-pulse,
+    .mixed-shade-pulse-delayed {
+      animation: none;
+      opacity: 0.7;
+    }
   }
 
   .animate-float-particle {

@@ -9,7 +9,7 @@ const services = [
     description:
       "Machine learning, automation, and cutting-edge AI solutions for business transformation.",
     gradient: "from-cyan-500/15 via-blue-600/10 to-transparent",
-    borderGlow: "hover:border-cyan-400/60 group-hover:shadow-[0_0_30px_rgba(0,240,255,0.25)]",
+    borderGlow: "hover:border-cyan-400/60 group-hover:shadow-[0_0_30px_rgba(103, 61, 230,0.25)]",
   },
   {
     icon: Code,
@@ -127,7 +127,7 @@ function ServiceCard({
           <div
             className="absolute pointer-events-none -inset-px rounded-2xl"
             style={{
-              background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(0, 240, 255, 0.12), transparent 70%)`,
+              background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(103, 61, 230, 0.12), transparent 70%)`,
             }}
           />
         )}

@@ -205,7 +205,7 @@ export default function Contact() {
         <div className={`${heroVisible ? "contact-hero-visible" : "contact-hero-hidden"}`}>
           <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-8xl font-display font-extrabold text-white mb-6 md:mb-8 leading-tight max-w-6xl mx-auto">
             Let's Build the <br />
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
               Future Together
             </span>
           </h1>
@@ -363,7 +363,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/30 border border-cyan-400/30 hover:border-cyan-400/60 flex items-center justify-center gap-3 group active:scale-95 hover:scale-[1.02] rounded"
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-4 transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/30 border border-cyan-400/30 hover:border-cyan-400/60 flex items-center justify-center gap-3 group active:scale-95 hover:scale-[1.02] rounded"
                 >
                   {isSubmitting ? "Sending..." : "Submit Inquiry"}{" "}
                   <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -578,7 +578,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={() => setShowSuccessModal(false)}
-                className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-cyan-500/20"
+                className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-cyan-500/20"
               >
                 OK
               </button>

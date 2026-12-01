@@ -75,13 +75,13 @@ export default function Awards({ items }: AwardsProps = {}) {
             return (
               <div
                 key={item.text}
-                className="award-badge-card group rounded-2xl p-7 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_35px_rgba(0,240,255,0.15)] flex flex-col justify-between relative overflow-hidden text-center"
+                className="award-badge-card group rounded-2xl p-7 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_35px_rgba(103, 61, 230,0.15)] flex flex-col justify-between relative overflow-hidden text-center"
               >
                 {/* Holographic light reflection */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/5 via-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
                 <div className="flex flex-col items-center gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 text-white flex items-center justify-center group-hover:scale-110 group-hover:rotate-[360deg] transition-all duration-700 shadow-lg shadow-teal-500/30">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-500 text-white flex items-center justify-center group-hover:scale-110 group-hover:rotate-[360deg] transition-all duration-700 shadow-lg shadow-cyan-500/30">
                     <Icon className="w-8 h-8" />
                   </div>
 

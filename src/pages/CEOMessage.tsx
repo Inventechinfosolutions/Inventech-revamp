@@ -103,7 +103,7 @@ export default function CEOMessage() {
 
         <h1 className="ceo-hero-anim text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight max-w-5xl">
           A Message from <br />
-          <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
             Our CEO
           </span>
         </h1>

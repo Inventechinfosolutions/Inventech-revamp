@@ -70,7 +70,7 @@ export default function Hero3DCanvas() {
       const height = container.clientHeight || 1;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x040914, 0.04);
+      scene.fog = new THREE.FogExp2(0x101011, 0.04);
 
       camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
       camera.position.set(0, 0, 5.8);
@@ -87,18 +87,18 @@ export default function Hero3DCanvas() {
       renderer.domElement.className = "w-full h-full block cursor-grab active:cursor-grabbing";
       container.appendChild(renderer.domElement);
 
-      const ambientLight = new THREE.AmbientLight(0x0a192f, 2.5);
+      const ambientLight = new THREE.AmbientLight(0x18181a, 2.5);
       scene.add(ambientLight);
 
-      const cyanLight = new THREE.PointLight(0x00f0ff, 4.5, 20);
+      const cyanLight = new THREE.PointLight(0x673de6, 4.5, 20);
       cyanLight.position.set(3, 2, 4);
       scene.add(cyanLight);
 
-      const violetLight = new THREE.PointLight(0x8b5cf6, 3.8, 20);
+      const violetLight = new THREE.PointLight(0x9d99ff, 3.8, 20);
       violetLight.position.set(-3, -2, 3);
       scene.add(violetLight);
 
-      const rimLight = new THREE.DirectionalLight(0x38bdf8, 2.0);
+      const rimLight = new THREE.DirectionalLight(0x7b66ff, 2.0);
       rimLight.position.set(0, 5, 2);
       scene.add(rimLight);
 
@@ -107,7 +107,7 @@ export default function Hero3DCanvas() {
 
       const sphereGeometry = new THREE.SphereGeometry(1.4, 64, 64);
       const sphereMaterial = new THREE.MeshStandardMaterial({
-        color: 0x071526,
+        color: 0x110c29,
         metalness: 0.95,
         roughness: 0.15,
       });
@@ -117,7 +117,7 @@ export default function Hero3DCanvas() {
 
       const wireframeGeometry = new THREE.IcosahedronGeometry(1.46, 3);
       const wireframeMaterial = new THREE.MeshBasicMaterial({
-        color: 0x00f0ff,
+        color: 0x7b66ff,
         wireframe: true,
         transparent: true,
         opacity: 0.28,
@@ -140,9 +140,9 @@ export default function Hero3DCanvas() {
         return ring;
       };
 
-      const ring1 = createRing(1.85, Math.PI / 3, Math.PI / 6, 0x00f0ff);
-      const ring2 = createRing(2.15, -Math.PI / 4, Math.PI / 4, 0x38bdf8);
-      const ring3 = createRing(2.4, Math.PI / 2.2, -Math.PI / 5, 0x8b5cf6);
+      const ring1 = createRing(1.85, Math.PI / 3, Math.PI / 6, 0x673de6);
+      const ring2 = createRing(2.15, -Math.PI / 4, Math.PI / 4, 0x7b66ff);
+      const ring3 = createRing(2.4, Math.PI / 2.2, -Math.PI / 5, 0x9d99ff);
       coreGroup.add(ring1, ring2, ring3);
 
       const particleCount = 240;
@@ -162,7 +162,7 @@ export default function Hero3DCanvas() {
       particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
 
       const particleMaterial = new THREE.PointsMaterial({
-        color: 0x00f0ff,
+        color: 0x9d99ff,
         size: 0.045,
         transparent: true,
         opacity: 0.85,

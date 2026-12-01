@@ -81,7 +81,7 @@ export default function CEOMessage() {
               <div>
                 <Link
                   to="/ceo-message"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-600/20 hover:from-cyan-500/30 hover:to-blue-600/30 border border-cyan-400/40 hover:border-cyan-400 text-cyan-300 font-semibold text-sm transition-all shadow-[0_0_20px_rgba(0,240,255,0.2)]"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-cyan-500/20 to-blue-600/20 hover:from-cyan-500/30 hover:to-blue-600/30 border border-cyan-400/40 hover:border-cyan-400 text-cyan-300 font-semibold text-sm transition-all shadow-[0_0_20px_rgba(103, 61, 230,0.2)]"
                 >
                   <span>Read More</span>
                   <ArrowRight className="w-4 h-4" />

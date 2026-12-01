@@ -154,7 +154,7 @@ export default function Portfolio() {
 
         <h1 className="portfolio-hero-anim text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight max-w-5xl">
           Where Innovation Becomes{" "}
-          <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
             Intelligent Reality
           </span>
         </h1>
@@ -192,7 +192,7 @@ export default function Portfolio() {
                 onClick={() => setActiveFilter(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
                   activeFilter === cat
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_15px_rgba(0,240,255,0.3)] font-semibold"
+                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_15px_rgba(103, 61, 230,0.3)] font-semibold"
                     : "text-gray-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
@@ -207,7 +207,7 @@ export default function Portfolio() {
           {filteredProjects.map((study) => (
             <div
               key={study.id}
-              className="portfolio-project-card group rounded-2xl bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(0,240,255,0.15)] flex flex-col justify-between"
+              className="portfolio-project-card group rounded-2xl bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(103, 61, 230,0.15)] flex flex-col justify-between"
             >
               <div>
                 <div className="h-64 sm:h-72 w-full overflow-hidden relative bg-black/40">
@@ -293,7 +293,7 @@ export default function Portfolio() {
 
       {/* Bottom CTA */}
       <section className="container mx-auto max-w-7xl px-6 py-12">
-        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(0,240,255,0.1)] relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(103, 61, 230,0.1)] relative overflow-hidden">
           <h2 className="text-2xl sm:text-4xl font-display font-bold text-white mb-4">
             Let's Build the Next <br /> Case Study Together
           </h2>

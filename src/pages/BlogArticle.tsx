@@ -21,7 +21,7 @@ export default function BlogArticle() {
           }}
         />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a08_1px,transparent_1px),linear-gradient(to_bottom,#0f172a08_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-[120px] animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: "1s" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-navy-900/30 to-navy-900/80" />
       </div>
@@ -57,7 +57,7 @@ export default function BlogArticle() {
             </h1>
             <div className="flex flex-wrap items-center gap-4 text-gray-300 w-full">
               <div className="flex items-center gap-3 flex-shrink-0">
-                <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-teal-500/30 to-cyan-500/30 border border-teal-400/50 overflow-hidden flex-shrink-0 aspect-square ring-2 ring-white/10">
+                <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-cyan-500/30 to-blue-500/30 border border-cyan-400/50 overflow-hidden flex-shrink-0 aspect-square ring-2 ring-white/10">
                   <img
                     src={article.authorImage ?? "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=100"}
                     alt={article.author}
@@ -76,14 +76,14 @@ export default function BlogArticle() {
                   )}
                 </div>
               </div>
-              <span className="text-teal-400 font-semibold ml-auto">{article.readTime}</span>
+              <span className="text-cyan-400 font-semibold ml-auto">{article.readTime}</span>
             </div>
           </div>
 
           <div className="p-8 md:p-12">
             {article.pdfUrl ? (
               <>
-                <div className="mb-6 border-l-4 border-teal-500 pl-6">
+                <div className="mb-6 border-l-4 border-cyan-500 pl-6">
                   <p className="text-xl text-gray-300 leading-relaxed">
                     {article.excerpt}
                   </p>
@@ -106,7 +106,7 @@ export default function BlogArticle() {
                   return (
                     <>
                       {showExcerpt && (
-                        <div className="mb-10 border-l-4 border-teal-500 pl-6">
+                        <div className="mb-10 border-l-4 border-cyan-500 pl-6">
                           <p className="text-xl text-gray-300 leading-relaxed">
                             {article.excerpt}
                           </p>
@@ -137,7 +137,7 @@ export default function BlogArticle() {
           </button>
           <Link
             to="/blog"
-            className="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white px-6 py-3 font-semibold transition-all shadow-lg shadow-teal-600/20"
+            className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-6 py-3 font-semibold transition-all shadow-lg shadow-blue-600/20"
             style={{ borderRadius: 0 }}
           >
             All Articles

@@ -51,12 +51,13 @@ export default function Hero() {
       ref={heroRef}
       className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-28 pb-16 lg:pt-32 lg:pb-24 overflow-hidden"
     >
-      {/* Background Cybernetic Fine Grid */}
+      {/* Section grid — fades into mixed shade */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      {/* Ambient Lighting Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none -z-10 animate-pulse-slow" />
-      <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] bg-blue-600/10 blur-[140px] rounded-full pointer-events-none -z-10 animate-pulse-slow-delayed" />
+      {/* Mixed shade wash: black top → violet bloom (Hostinger-like) */}
+      <div className="absolute inset-0 pointer-events-none hostinger-mixed-shade opacity-90" />
+      <div className="absolute bottom-[-18%] left-1/2 -translate-x-1/2 w-[130%] max-w-[1200px] h-[50%] rounded-full pointer-events-none blur-[100px] bg-[#673de6]/40 mixed-shade-pulse" />
+      <div className="absolute top-[12%] right-[5%] w-[360px] h-[360px] rounded-full pointer-events-none blur-[100px] bg-[#7b66ff]/15 mixed-shade-pulse-delayed" />
 
       <div className="container mx-auto max-w-7xl px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -68,7 +69,7 @@ export default function Hero() {
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.08] mb-6"
             >
               AI-Powered Software That Builds the{" "}
-              <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
                 Future
               </span>{" "}
               of Your Business.

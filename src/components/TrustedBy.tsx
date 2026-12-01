@@ -37,7 +37,7 @@ export default function TrustedBy() {
           {[...brands, ...brands].map((brand, idx) => (
             <div
               key={`${brand}-${idx}`}
-              className="px-7 py-3.5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-cyan-400/40 hover:bg-white/[0.06] backdrop-blur-md transition-all duration-300 flex items-center justify-center min-w-[140px] md:min-w-[190px] shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(0,240,255,0.2)] group/item"
+              className="px-7 py-3.5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-cyan-400/40 hover:bg-white/[0.06] backdrop-blur-md transition-all duration-300 flex items-center justify-center min-w-[140px] md:min-w-[190px] shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_25px_rgba(103, 61, 230,0.2)] group/item"
             >
               <span className="text-base md:text-lg font-display font-extrabold tracking-tight text-gray-300 group-hover/item:text-cyan-300 transition-colors whitespace-nowrap">
                 {brand}

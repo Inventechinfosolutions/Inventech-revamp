@@ -103,7 +103,7 @@ export default function CompanyStoryTimeline() {
               return (
                 <div
                   key={m.year}
-                  className="timeline-milestone-node group rounded-2xl p-6 bg-navy-950/80 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,240,255,0.15)] flex flex-col justify-between"
+                  className="timeline-milestone-node group rounded-2xl p-6 bg-navy-950/80 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(103, 61, 230,0.15)] flex flex-col justify-between"
                 >
                   <div>
                     {/* Node Header */}

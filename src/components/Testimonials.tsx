@@ -147,7 +147,7 @@ export default function Testimonials() {
                   onClick={() => setActiveIndex(i)}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     activeIndex === i
-                      ? "w-8 bg-cyan-400 shadow-[0_0_10px_rgba(0,240,255,0.5)]"
+                      ? "w-8 bg-cyan-400 shadow-[0_0_10px_rgba(103, 61, 230,0.5)]"
                       : "w-2 bg-white/20 hover:bg-white/40"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}

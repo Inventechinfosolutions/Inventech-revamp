@@ -174,7 +174,7 @@ export default function Blog() {
     <div className="pt-28 md:pt-32 pb-20 relative z-10">
       {/* Ambient background blur orbs */}
       <div className="absolute top-20 left-1/4 w-[600px] h-[400px] bg-gradient-to-b from-cyan-500/8 via-blue-600/4 to-transparent blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute top-60 right-1/4 w-[500px] h-[350px] bg-gradient-to-b from-sky-400/6 via-cyan-500/3 to-transparent blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-60 right-1/4 w-[500px] h-[350px] bg-gradient-to-b from-cyan-400/6 via-cyan-500/3 to-transparent blur-[120px] pointer-events-none -z-10" />
 
       {/* Hero – phrase at top so buttons and categories are visible */}
       <section ref={heroRef} className="container mx-auto px-6 mb-12 text-center">
@@ -183,7 +183,7 @@ export default function Blog() {
           <div className="w-32 h-32 bg-blue-500/10 rounded-full absolute -bottom-10 -right-10 blur-2xl animate-pulse-slow-delayed"></div>
           <h1 className="text-6xl md:text-8xl font-display font-bold text-white mb-6 relative z-10 leading-tight" style={{marginTop: '70px'}}>
             Ideas That Shape <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500">
               Intelligent Digital Futures
             </span>
           </h1>
@@ -255,7 +255,7 @@ export default function Blog() {
               />
               {/* Category label removed */}
             </div>
-            <div className="p-8 pl-10 pr-10 relative z-10 flex flex-col flex-grow bg-gradient-to-r from-cyan-500/25 via-sky-500/20 to-blue-500/25 border-t border-cyan-400/20">
+            <div className="p-8 pl-10 pr-10 relative z-10 flex flex-col flex-grow bg-gradient-to-r from-cyan-500/25 via-cyan-400/20 to-blue-500/25 border-t border-cyan-400/20">
               <h2 className="text-2xl md:text-3xl font-bold text-cyan-400 mb-3 leading-tight line-clamp-2 break-words">
                 {featuredArticle.title}
               </h2>
@@ -328,7 +328,7 @@ export default function Blog() {
                   } ${isNewlyLoaded ? "blog-card-load-more" : ""}`}
                   style={articlesVisible ? { animationDelay: `${idx * 0.15}s` } : {}}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-sky-500/0 to-blue-500/0 group-hover:from-cyan-500/20 group-hover:via-sky-500/20 group-hover:to-blue-500/20 transition-all duration-500 pointer-events-none z-0"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-400/0 to-blue-500/0 group-hover:from-cyan-500/20 group-hover:via-cyan-400/20 group-hover:to-blue-500/20 transition-all duration-500 pointer-events-none z-0"></div>
                   <div className="aspect-video overflow-hidden relative">
                     <img
                       src={article.image}
@@ -459,7 +459,7 @@ export default function Blog() {
           </div>
 
           {/* Newsletter Card with cyan/navy aesthetic - in sidebar */}
-          <div className="rounded-2xl bg-gradient-to-br from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-6 text-center relative overflow-hidden group backdrop-blur-xl shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+          <div className="rounded-2xl bg-gradient-to-br from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-6 text-center relative overflow-hidden group backdrop-blur-xl shadow-[0_0_30px_rgba(103, 61, 230,0.1)]">
             <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full -mr-16 -mt-16 blur-3xl transition-transform group-hover:scale-150 duration-700" />
             <div className="relative z-10">
               <h3 className="text-xl font-bold text-white mb-3">
@@ -510,7 +510,7 @@ export default function Blog() {
 
       {/* Tech Leadership Newsletter - after all blog cards */}
       <section ref={newsletterRef} className="container mx-auto px-6 mt-16 mb-16 scroll-mt-28">
-        <div className="rounded-2xl bg-gradient-to-br from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-8 md:p-10 text-center relative overflow-hidden backdrop-blur-xl shadow-[0_0_40px_rgba(0,240,255,0.15)]">
+        <div className="rounded-2xl bg-gradient-to-br from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-8 md:p-10 text-center relative overflow-hidden backdrop-blur-xl shadow-[0_0_40px_rgba(103, 61, 230,0.15)]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full -mr-16 -mt-16 blur-3xl" />
           <div className="relative z-10 max-w-2xl mx-auto">
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">

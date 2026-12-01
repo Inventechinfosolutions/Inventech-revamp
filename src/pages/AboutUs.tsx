@@ -126,7 +126,7 @@ export default function AboutUs() {
 
         <h1 className="about-hero-anim text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight max-w-5xl">
           15+ Years of <br />
-          Innovation, & <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">Impact.</span>
+          Innovation, & <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">Impact.</span>
         </h1>
 
         <p className="about-hero-anim text-base sm:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed font-normal">
@@ -249,7 +249,7 @@ export default function AboutUs() {
               key={m.year}
               className={`rounded-2xl p-6 transition-all duration-300 border flex flex-col justify-between ${
                 m.highlight
-                  ? "bg-navy-950 border-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.25)]"
+                  ? "bg-navy-950 border-cyan-400 shadow-[0_0_25px_rgba(103, 61, 230,0.25)]"
                   : "bg-navy-950/70 border-white/10 hover:border-cyan-400/40"
               }`}
             >
@@ -371,7 +371,7 @@ export default function AboutUs() {
 
       {/* Bottom CTA */}
       <section className="container mx-auto max-w-7xl px-6 py-12">
-        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(0,240,255,0.1)] relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(103, 61, 230,0.1)] relative overflow-hidden">
           <h2 className="text-2xl sm:text-4xl font-display font-bold text-white mb-4">
             Let's Build the Future Together.
           </h2>

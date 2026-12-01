@@ -63,14 +63,9 @@ export default function App() {
     <Router>
       <SmoothScroll>
         <div className="min-h-screen bg-navy-950 text-white selection:bg-cyan-400 selection:text-navy-950 overflow-x-hidden relative font-sans">
-          {/* Subtle Cybernetic Background Noise & Glow */}
-          <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#030712]">
-            {/* Fine tech grid pattern */}
-            <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:32px_32px] opacity-70" />
-
-            {/* Ambient Radial Lights */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-cyan-500/10 via-blue-600/5 to-transparent blur-[140px] opacity-80" />
-            <div className="absolute bottom-0 right-0 w-[700px] h-[700px] bg-blue-600/5 blur-[160px] opacity-60" />
+          {/* Hostinger-style mixed black → violet shade */}
+          <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-black hostinger-mixed-shade" aria-hidden="true">
+            <div className="absolute inset-0 bg-[radial-gradient(#ffffff06_1px,transparent_1px)] [background-size:28px_28px] opacity-50" />
           </div>
 
           <div className="relative z-10 flex flex-col min-h-screen">

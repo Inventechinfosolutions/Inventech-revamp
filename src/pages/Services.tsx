@@ -163,7 +163,7 @@ export default function Services() {
 
         <h1 className="services-hero-anim text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight max-w-5xl">
           Turn Your Vision Into{" "}
-          <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
             AI-Driven Reality
           </span>
         </h1>
@@ -198,7 +198,7 @@ export default function Services() {
             return (
               <div
                 key={service.title}
-                className="group rounded-2xl p-8 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(0,240,255,0.15)] flex flex-col justify-between"
+                className="group rounded-2xl p-8 bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(103, 61, 230,0.15)] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -346,7 +346,7 @@ export default function Services() {
           {aiUseCases.map((useCase) => (
             <div
               key={useCase.title}
-              className="group rounded-2xl bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_10px_30px_rgba(0,240,255,0.15)] flex flex-col justify-between"
+              className="group rounded-2xl bg-navy-950/75 border border-white/10 hover:border-cyan-400/50 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_10px_30px_rgba(103, 61, 230,0.15)] flex flex-col justify-between"
             >
               <div>
                 <div className="h-44 w-full overflow-hidden relative">
@@ -447,7 +447,7 @@ export default function Services() {
 
       {/* Bottom CTA Banner */}
       <section className="container mx-auto max-w-7xl px-6 py-12">
-        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(0,240,255,0.1)] relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-navy-950 via-cyan-950/30 to-navy-950 border border-cyan-500/30 p-10 sm:p-14 text-center backdrop-blur-2xl shadow-[0_0_40px_rgba(103, 61, 230,0.1)] relative overflow-hidden">
           <h2 className="text-2xl sm:text-4xl font-display font-bold text-white mb-4">
             Let's automate your business and build intelligent products together.
           </h2>

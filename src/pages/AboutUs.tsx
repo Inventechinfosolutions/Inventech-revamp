@@ -1,245 +1,331 @@
-import { Rocket, Rocket as InnovationFirst, Eye as Transparency, Users as Collaboration, ShieldCheck as EthicalAI, ArrowRight, Eye, Settings, Building2, Lightbulb } from "lucide-react";
+import {
+  Rocket,
+  Eye,
+  Settings,
+  Building2,
+  Lightbulb,
+  ArrowRight,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import gsap from "gsap";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+
+const STATS = [
+  { target: 15, label: "Years of Excellence", suffix: "+" },
+  { target: 100, label: "Digital Transformations", suffix: "+" },
+  { target: 25, label: "Industry Verticals", suffix: "+" },
+  { target: 10, label: "Government Partnerships", suffix: "+" },
+];
+
+const MILESTONES = [
+  {
+    year: "2010",
+    title: "Inception & Early Wins",
+    desc: "Founded in Bangalore with a vision to deliver intelligent IT solutions.",
+  },
+  {
+    year: "2014",
+    title: "Global Expansion",
+    desc: "Expanded into enterprise development and managed services.",
+  },
+  {
+    year: "2018",
+    title: "Platform Revolution",
+    desc: "Opened offices in Hyderabad and the USA.",
+  },
+  {
+    year: "2024",
+    title: "AI Leadership",
+    desc: "Introduced AI and automation-driven consulting solutions.",
+  },
+  {
+    year: "Today",
+    title: "Market Leader",
+    desc: "Partnering with global enterprises to build the future with AI.",
+    highlight: true,
+  },
+];
+
+const WHY_ITEMS = [
+  {
+    icon: Settings,
+    title: "AI-Infused Development",
+    desc: "Empowering systems with predictive intelligence and automation.",
+  },
+  {
+    icon: Building2,
+    title: "Proven Industry Expertise",
+    desc: "Decades of experience across GovTech, Healthcare, and Enterprise.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Human-Centric Design",
+    desc: "Designing intuitive experiences that bridge tech and usability.",
+  },
+  {
+    icon: Rocket,
+    title: "Trusted Delivery",
+    desc: "Precision, transparency, and measurable business impact.",
+  },
+];
+
+const LEADER_VALUES = [
+  { icon: Rocket, label: "Innovation First", desc: "Leading with cutting-edge solutions" },
+  { icon: Eye, label: "Transparency", desc: "Open communication and honest practices" },
+  { icon: Users, label: "Collaboration", desc: "Partnership-driven approach" },
+  { icon: ShieldCheck, label: "Ethical AI", desc: "Responsible technology development" },
+];
+
+const TESTIMONIALS = [
+  {
+    name: "Vadiraj Karanam",
+    designation: "Senior Technology Consultant",
+    quote:
+      "Being part of Inventech aligns strongly with my professional values and passion for building meaningful, scalable solutions. The culture of trust, innovation, and technical excellence makes this a place where I truly feel I belong.",
+    image: "/Vadiraj.png",
+  },
+  {
+    name: "Raghavendra Murthy",
+    designation: "VP Infra services",
+    quote:
+      "Our Infrastructure Services practice is focused on delivering secure, scalable, and resilient technology foundations that enable business continuity and growth.",
+    image: "/Raghavendra%20Murthy%201.png",
+  },
+  {
+    name: "Sanjay B. Jain",
+    designation: "Strategist & Implementation Consultant",
+    quote:
+      "Inventech demonstrates strong technical depth combined with a clear new age execution mindset. The team consistently brings practical, scalable solutions while maintaining focus on quality and long-term value.",
+    image: "",
+  },
+  {
+    name: "Harsha Arali",
+    designation: "General Manager",
+    quote:
+      "My journey from Sales Manager to GM within a decade at Inventech was tenacious. I've seen the company evolve with technology and innovation while maintaining its core values. Our leaders inspire — their support makes every challenge achievable.",
+    image: "/harsha.png",
+  },
+];
 
 export default function AboutUs() {
+  const reducedMotion = usePrefersReducedMotion();
+  const location = useLocation();
   const [heroVisible, setHeroVisible] = useState(true);
   const [storyVisible, setStoryVisible] = useState(false);
-  const [statValues, setStatValues] = useState<number[]>([0, 0, 0, 0]);
-  const [statsDone, setStatsDone] = useState(false);
   const [visionVisible, setVisionVisible] = useState(false);
   const [timelineVisible, setTimelineVisible] = useState(false);
-  const [timelineItemsVisible, setTimelineItemsVisible] = useState<number[]>([]);
   const [whyVisible, setWhyVisible] = useState(false);
-  const [ceoVisible, setCeoVisible] = useState(false);
+  const [leadersVisible, setLeadersVisible] = useState(false);
   const [ctaVisible, setCtaVisible] = useState(false);
+  const [statValues, setStatValues] = useState<number[]>([0, 0, 0, 0]);
+  const [statsDone, setStatsDone] = useState(false);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
-  const location = useLocation();
 
-  const testimonials = [
-    {
-      name: "Vadiraj Karanam",
-      designation: "Senior Technology Consultant",
-      quote: "Being part of Inventech aligns strongly with my professional values and passion for building meaningful, scalable solutions. The culture of trust, innovation, and technical excellence makes this a place where I truly feel I belong. I'm proud to contribute to a team that consistently turns vision into impact.",
-      image: "/Vadiraj.png",
-    },
-    {
-      name: "Raghavendra Murthy",
-      designation: "VP Infra services",
-      quote: "Our Infrastructure Services practice is focused on delivering secure, scalable, and resilient technology foundations that enable business continuity and growth. We combine deep domain expertise, proven processes, and innovation to support our customers' evolving needs.",
-      image: "/Raghavendra%20Murthy%201.png",
-    },
-    {
-      name: "Sanjay B. Jain",
-      designation: "Strategist & Implementation Consultant",
-      quote: "Inventech demonstrates strong technical depth combined with a clear new age execution mindset. The team consistently brings practical, scalable solutions, especially in complex IT and AI environments, while maintaining a strong focus on quality, timelines, and long-term value.",
-      image: "",
-    },
-    {
-      name: "Harsha Arali",
-      designation: "General Manager",
-      quote: "\"My Journey from Sales Manager to GM within a decade at InvenTech was tenacious, I've seen the company evolve with technology and innovation while maintaining its core values.\" \"Our leaders don't just give directions — they inspire. Their support makes every challenge achievable.\"",
-      image: "/harsha.png",
-    },
-  ];
+  const storyRef = useRef<HTMLDivElement>(null);
+  const visionRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const whyRef = useRef<HTMLDivElement>(null);
+  const leadersRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const whyGridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setHeroVisible(true);
+  }, []);
 
   useEffect(() => {
     setImageError(false);
   }, [testimonialIndex]);
 
-  const heroRef = useRef<HTMLDivElement>(null);
-  const storyRef = useRef<HTMLDivElement>(null);
-  const visionRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const whyRef = useRef<HTMLDivElement>(null);
-  const ceoRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-
-
   useEffect(() => {
-    setHeroVisible(true);
-
-    const observers = [
-      { ref: storyRef, setter: setStoryVisible },
-      { ref: visionRef, setter: setVisionVisible },
-      { 
-        ref: timelineRef, 
-        setter: setTimelineVisible,
-        onVisible: () => {
-          // Sequential timeline animation
-          const milestones = [0, 1, 2, 3, 4];
-          milestones.forEach((index, i) => {
-            setTimeout(() => {
-              setTimelineItemsVisible((prev) => [...prev, index]);
-            }, i * 400); // 400ms delay between each card
-          });
-        }
-      },
-      { ref: whyRef, setter: setWhyVisible },
-      { ref: ceoRef, setter: setCeoVisible },
-      { ref: ctaRef, setter: setCtaVisible },
-
-    ];
-
-    const observerInstances = observers.map(({ ref, setter, onVisible }) => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setter(true);
-              if (onVisible) {
-                onVisible();
-              }
-            } else {
-              // Reset timeline when out of view
-              if (ref === timelineRef) {
-                setTimelineItemsVisible([]);
-              }
-            }
-          });
+    const observers: IntersectionObserver[] = [];
+    const watch = (
+      el: HTMLElement | null,
+      onIn: () => void,
+      threshold = 0.12
+    ) => {
+      if (!el) return;
+      const o = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) onIn();
         },
-        {
-          threshold: 0.1,
-          rootMargin: "0px 0px -40px 0px",
-        }
+        { threshold, rootMargin: "0px 0px -40px 0px" }
       );
-
-      if (ref.current) {
-        observer.observe(ref.current);
-      }
-
-      return { observer, ref };
-    });
-
-    return () => {
-      observerInstances.forEach(({ observer, ref }) => {
-        if (ref.current) {
-          observer.unobserve(ref.current);
-        }
-      });
+      o.observe(el);
+      observers.push(o);
     };
+
+    watch(storyRef.current, () => setStoryVisible(true));
+    watch(visionRef.current, () => setVisionVisible(true));
+    watch(timelineRef.current, () => setTimelineVisible(true), 0.08);
+    watch(whyRef.current, () => setWhyVisible(true));
+    watch(leadersRef.current, () => setLeadersVisible(true));
+    watch(ctaRef.current, () => setCtaVisible(true), 0.2);
+
+    return () => observers.forEach((o) => o.disconnect());
   }, []);
 
-  // Scroll to leaders section when navigating with hash (e.g. /about#meet-our-leaders)
   useEffect(() => {
     if (location.hash === "#meet-our-leaders") {
       const el = document.getElementById("meet-our-leaders");
       if (el) {
-        const headerOffset = 100;
-        const pos = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+        const pos =
+          el.getBoundingClientRect().top + window.pageYOffset - 100;
         setTimeout(() => window.scrollTo({ top: pos, behavior: "smooth" }), 100);
       }
     }
   }, [location.hash]);
 
-  // Count-up animation for stats: random delay per stat, then animate to target and stop
-  const statTargets = [15, 100, 25, 10];
   useEffect(() => {
     if (!storyVisible || statsDone) return;
-    const duration = 1800;
-    const delays = statTargets.map(() => Math.random() * 400);
-    let rafId: number;
+    if (reducedMotion) {
+      setStatValues(STATS.map((s) => s.target));
+      setStatsDone(true);
+      return;
+    }
+    const duration = 1600;
     const start = performance.now();
+    let raf: number;
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const next = statTargets.map((target, i) => {
-        const d = delays[i];
-        if (elapsed < d) return 0;
-        const t = Math.min((elapsed - d) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 2);
-        return Math.floor(eased * target);
-      });
-      setStatValues(next);
-      const allDone = next.every((v, i) => v >= statTargets[i]);
-      if (allDone) {
-        setStatValues(statTargets);
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setStatValues(STATS.map((s) => Math.floor(eased * s.target)));
+      if (t < 1) raf = requestAnimationFrame(tick);
+      else {
+        setStatValues(STATS.map((s) => s.target));
         setStatsDone(true);
-        return;
       }
-      rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [storyVisible, statsDone]);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [storyVisible, statsDone, reducedMotion]);
+
+  useEffect(() => {
+    const grid = whyGridRef.current;
+    if (!grid || !whyVisible) return;
+    const cards = gsap.utils.toArray<HTMLElement>(
+      grid.querySelectorAll(".insight-card")
+    );
+    if (!cards.length) return;
+    if (reducedMotion) {
+      gsap.set(cards, { opacity: 1, y: 0 });
+      return;
+    }
+    gsap.set(cards, { opacity: 0, y: 36 });
+    const ctx = gsap.context(() => {
+      gsap.to(cards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.45,
+        stagger: 0.08,
+        ease: "power2.out",
+      });
+    }, grid);
+    return () => ctx.revert();
+  }, [whyVisible, reducedMotion]);
+
+  const scrollToLeaders = (e: React.MouseEvent) => {
+    if (location.pathname !== "/about") return;
+    e.preventDefault();
+    const el = document.getElementById("meet-our-leaders");
+    if (!el) return;
+    const pos = el.getBoundingClientRect().top + window.pageYOffset - 100;
+    window.scrollTo({ top: pos, behavior: "smooth" });
+  };
+
+  const t = TESTIMONIALS[testimonialIndex];
 
   return (
-    <div className="pt-24 pb-0 relative z-10" style={{marginTop: '-10px'}}>
-      {/* Hero – phrase, text, buttons + picture on first screen. The Inventech Story on next scroll. */}
-      <section
-        ref={heroRef}
-        className="min-h-[calc(100vh-5rem)] flex flex-col justify-center container mx-auto px-4 sm:px-6"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className={`text-center md:text-left ${heroVisible ? "about-hero-text-visible" : "about-hero-text-hidden"}`}>
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight">
-              15+ Years of <br />
-              Innovation, & <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">Impact.</span>
+    <div className="about-page relative z-10 pb-8 md:pb-10">
+      {/* Hero */}
+      <section className="about-hero relative overflow-hidden min-h-[58vh] md:min-h-[70vh] flex items-center px-6 pt-24 md:pt-28 pb-12">
+        <div className="about-hero-shade" aria-hidden />
+        <div className="about-hero-glow about-hero-glow-a" aria-hidden />
+        <div className="about-hero-glow about-hero-glow-b" aria-hidden />
+
+        <div className="container mx-auto relative z-10 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+          <div
+            className={`text-center md:text-left ${
+              heroVisible ? "insight-hero-in" : "insight-hero-out"
+            }`}
+          >
+            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-semibold text-white mb-5 leading-tight">
+              15+ Years of Innovation, &{" "}
+              <span className="hero-heading-gold">Impact.</span>
             </h1>
-            <p className="text-base sm:text-xl text-gray-300 mb-6 md:mb-8 leading-relaxed max-w-xl md:max-w-none mx-auto md:mx-0">
-              From IT consulting to AI-driven transformation — we empower enterprises and governments to build intelligent, scalable, and future-ready solutions.
+            <p className="text-base md:text-lg text-stone-300 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+              From IT consulting to AI-driven transformation — we empower
+              enterprises and governments to build intelligent, scalable, and
+              future-ready solutions.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
-              <Link to="/contact#global-location" className="inline-block bg-white/5 border border-cyan-400/50 text-white px-8 py-4 font-bold hover:bg-cyan-400/10 hover:border-cyan-400 transition-all backdrop-blur-md active:scale-95 text-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <Link
+                to="/contact#global-location"
+                className="btn-gold-border px-7 py-3.5 text-sm font-bold text-center hover:scale-105 active:scale-95 transition-transform"
+              >
                 View Our Location
               </Link>
               <Link
                 to="/about#meet-our-leaders"
-                onClick={(e) => {
-                  if (location.pathname === "/about") {
-                    e.preventDefault();
-                    const el = document.getElementById("meet-our-leaders");
-                    if (el) {
-                      const headerOffset = 100;
-                      const pos = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-                      window.scrollTo({ top: pos, behavior: "smooth" });
-                    }
-                  }
-                }}
-                className="inline-block bg-white/5 border border-cyan-400/50 text-white px-8 py-4 font-bold hover:bg-cyan-400/10 hover:border-cyan-400 transition-all backdrop-blur-md active:scale-95 text-center"
+                onClick={scrollToLeaders}
+                className="btn-glass px-7 py-3.5 text-sm font-bold text-center hover:scale-105 active:scale-95 transition-transform"
               >
                 Meet our Leaders
               </Link>
             </div>
           </div>
-          <div className={`flex justify-center relative ${heroVisible ? "about-hero-image-visible" : "about-hero-image-hidden"}`}>
-            <div className="absolute inset-0 bg-gradient-to-r from-teal-500/20 via-cyan-500/20 to-blue-500/20 blur-[100px] rounded-full animate-pulse-slow"></div>
-            <div className="relative z-10 w-full max-w-md">
+          <div
+            className={`relative flex justify-center ${
+              heroVisible ? "insight-hero-in delay" : "insight-hero-out"
+            }`}
+          >
+            <div className="about-hero-media">
               <img
                 src="/ai-software-v2.png"
-                alt="Global Impact"
-                className="w-full h-auto rounded-2xl border-4 border-white/10 shadow-2xl animate-enhanced-floating"
+                alt="Inventech innovation"
+                className="w-full h-auto"
+                loading="eager"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Inventech Story - decade stats: one column on mobile for alignment */}
-      <section ref={storyRef} className="container mx-auto px-4 sm:px-6 mb-24 md:mb-32">
-        <div className={`bg-white/3 border border-white/5 backdrop-blur-xl p-6 sm:p-12 ${storyVisible ? "about-story-visible" : "about-story-hidden"}`}>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center mb-4">
-            The Inventech Story
+      {/* Story + stats */}
+      <section
+        ref={storyRef}
+        className="about-story-section relative overflow-hidden py-12 md:py-16"
+      >
+        <div className="about-section-shade" aria-hidden />
+        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-3">
+            The Inventech{" "}
+            <span className="hero-heading-gold">Story</span>
           </h2>
-          <p className="text-gray-300 text-center text-sm sm:text-base mb-8 md:mb-12 max-w-2xl mx-auto">
-            Since 2010, Inventech has been at the forefront of digital transformation — from early IT infrastructure to building modern AI-powered ecosystems. Today, we help organizations reimagine workflows, decision-making, and scalability with advanced analytics, automation, and intelligent engineering.
+          <p className="text-stone-400 text-sm md:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
+            Since 2010, Inventech has been at the forefront of digital
+            transformation — from early IT infrastructure to building modern
+            AI-powered ecosystems that reimagine workflows and decision-making.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
-            {[
-              { label: "Years of Excellence", color: "text-teal-400" },
-              { label: "Digital Transformations", color: "text-cyan-400" },
-              { label: "Industry Verticals", color: "text-blue-400" },
-              { label: "Government Partnerships", color: "text-teal-400" },
-            ].map((stat, idx) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 max-w-5xl mx-auto">
+            {STATS.map((stat, idx) => (
               <div
-                key={idx}
-                className="min-w-0 bg-white/5 border border-white/10 p-4 sm:p-6 hover:bg-white/10 hover:border-cyan-400/30 transition-all group"
-                style={storyVisible ? { animationDelay: `${idx * 0.1}s` } : {}}
+                key={stat.label}
+                className={`insight-stat-card ${
+                  storyVisible ? "is-visible" : ""
+                }`}
+                style={{ transitionDelay: `${idx * 80}ms` }}
               >
-                <div className={`text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 ${stat.color} group-hover:scale-110 transition-transform tabular-nums`}>
-                  {statValues[idx]}+
+                <span className="insight-card-sheen" aria-hidden />
+                <div className="relative z-10 text-3xl md:text-5xl font-bold text-champagne mb-2 tabular-nums">
+                  {statValues[idx]}
+                  {stat.suffix}
                 </div>
-                <div className="text-sm text-gray-400 font-semibold uppercase tracking-wider">
+                <div className="relative z-10 text-[11px] md:text-xs text-stone-400 uppercase tracking-wider font-semibold">
                   {stat.label}
                 </div>
               </div>
@@ -249,250 +335,283 @@ export default function AboutUs() {
       </section>
 
       {/* Vision & Mission */}
-      <section ref={visionRef} className="container mx-auto px-6 mb-32">
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Vision */}
-          <div className={`relative ${visionVisible ? "about-vision-visible" : "about-vision-hidden"}`}>
-            <div className="absolute -top-10 -left-10 w-32 h-32 bg-teal-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
-            <div className="relative bg-white/3 border border-white/5 backdrop-blur-xl p-8 h-full">
-              <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                <Eye className="w-8 h-8 text-teal-400" /> Our Vision
-              </h2>
-              <p className="text-gray-300 leading-relaxed text-lg mb-6">
-                To become a next-generation technology company that unifies GovTech, AI services, product IP, and talent-led delivery into one execution engine for digital modernization.
-              </p>
-              <div className="mt-8 overflow-hidden rounded-lg border border-white/10">
-                <img
-                  src="/ourvision.png"
-                  alt="Vision"
-                  className="w-full h-64 object-cover hover:scale-110 transition-transform duration-700"
-                />
+      <section
+        ref={visionRef}
+        className="about-vision-section relative overflow-hidden py-12 md:py-16"
+      >
+        <div className="about-section-shade-alt" aria-hidden />
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+            <article
+              className={`insight-panel ${visionVisible ? "is-visible" : ""}`}
+            >
+              <span className="insight-card-sheen" aria-hidden />
+              <div className="relative z-10">
+                <h3 className="font-display text-xl md:text-2xl font-semibold text-white mb-4 flex items-center gap-3">
+                  <span className="insight-icon-wrap">
+                    <Eye className="w-5 h-5 text-champagne" />
+                  </span>
+                  Our Vision
+                </h3>
+                <p className="text-stone-300 text-sm md:text-base leading-relaxed mb-6">
+                  To become a next-generation technology company that unifies
+                  GovTech, AI services, product IP, and talent-led delivery into
+                  one execution engine for digital modernization.
+                </p>
+                <div className="insight-panel-media">
+                  <img src="/ourvision.png" alt="Our vision" loading="lazy" />
+                </div>
               </div>
-            </div>
-          </div>
-
-          {/* Mission */}
-          <div className={`relative mt-12 md:mt-0 ${visionVisible ? "about-mission-visible" : "about-mission-hidden"}`}>
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl animate-pulse-slow-delayed"></div>
-            <div className="relative bg-white/3 border border-white/5 backdrop-blur-xl p-8 h-full">
-              <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                <Rocket className="w-8 h-8 text-cyan-400" /> Our Mission
-              </h2>
-              <p className="text-gray-300 leading-relaxed text-lg mb-6">
-                To help governments and enterprises modernize faster and smarter by delivering AI-enabled solutions, productized platforms, and deployment-ready teams—while building reusable IP that scales across sectors.
-              </p>
-              <div className="mt-8 overflow-hidden rounded-lg border border-white/10">
-                <img
-                  src="/mission.png"
-                  alt="Mission"
-                  className="w-full h-64 object-cover hover:scale-110 transition-transform duration-700"
-                />
+            </article>
+            <article
+              className={`insight-panel ${visionVisible ? "is-visible" : ""}`}
+              style={{ transitionDelay: "100ms" }}
+            >
+              <span className="insight-card-sheen" aria-hidden />
+              <div className="relative z-10">
+                <h3 className="font-display text-xl md:text-2xl font-semibold text-white mb-4 flex items-center gap-3">
+                  <span className="insight-icon-wrap">
+                    <Rocket className="w-5 h-5 text-champagne" />
+                  </span>
+                  Our Mission
+                </h3>
+                <p className="text-stone-300 text-sm md:text-base leading-relaxed mb-6">
+                  To help governments and enterprises modernize faster and
+                  smarter by delivering AI-enabled solutions, productized
+                  platforms, and deployment-ready teams—while building reusable
+                  IP that scales across sectors.
+                </p>
+                <div className="insight-panel-media">
+                  <img src="/mission.png" alt="Our mission" loading="lazy" />
+                </div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Timeline - mobile: single column left of line, animations work correctly */}
-      <section ref={timelineRef} className="container mx-auto px-4 sm:px-6 mb-24 md:mb-32">
-        <div className={`text-center mb-10 md:mb-16 ${timelineVisible ? "about-timeline-title-visible" : "about-timeline-title-hidden"}`}>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-            A Decade of Innovation and Impact
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-cyan-400 mx-auto rounded-full"></div>
-        </div>
-
-        <div className="relative min-h-[800px]">
-          {/* Static line background - hidden on mobile */}
-          <div className="hidden md:block absolute left-1/2 w-0.5 h-full bg-gradient-to-b from-teal-400/20 via-cyan-400/20 to-teal-400/20 -translate-x-1/2"></div>
-          
-          {/* Animated line - hidden on mobile */}
-          <div className="hidden md:block absolute left-1/2 w-0.5 -translate-x-1/2 overflow-hidden" style={{ height: timelineVisible ? "100%" : "0%", transition: "height 2s ease-out" }}>
-            <div className="w-full h-full bg-gradient-to-b from-teal-400 via-cyan-400 to-teal-400"></div>
+      {/* Timeline */}
+      <section
+        ref={timelineRef}
+        className="about-timeline-section relative overflow-hidden py-12 md:py-16"
+      >
+        <div className="about-section-shade" aria-hidden />
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="text-center mb-10 md:mb-12">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-2">
+              A Decade of{" "}
+              <span className="hero-heading-gold">Innovation</span>
+            </h2>
+            <p className="text-stone-400 text-sm md:text-base">
+              Milestones that shaped who we are today
+            </p>
           </div>
-          
-          
-          {[
-            { year: "2010", title: "Inception & Early Wins", desc: "Founded in Bangalore with a vision to deliver intelligent IT solutions.", side: "left", position: 0 },
-            { year: "2014", title: "Global Expansion", desc: "Expanded into enterprise development and managed services.", side: "right", position: 25 },
-            { year: "2018", title: "Platform Revolution", desc: "Opened offices in Hyderabad and the USA.", side: "left", position: 50 },
-            { year: "2024", title: "AI Leadership", desc: "Introduced AI and automation-driven consulting solutions.", side: "right", position: 75 },
-            { year: "Today", title: "Market Leader", desc: "Partnering with global enterprises to build the future with AI.", side: "left", highlight: true, position: 100 }
-          ].map((milestone, idx) => {
-            const isVisible = timelineItemsVisible.includes(idx);
-            
-            return (
-              <div
-                key={idx}
-                className="flex flex-col md:flex-row md:items-center justify-center md:justify-between mb-12 md:mb-16 relative"
-                style={{ position: 'relative' }}
-              >
-                <div className={`w-full max-w-md mx-auto md:max-w-none md:mx-0 md:w-5/12 md:pr-0 ${milestone.side === "left" ? "md:text-right md:pr-8" : "md:pl-8 md:order-2"} ${isVisible ? milestone.side === "left" ? "about-timeline-card-left-visible" : "about-timeline-card-right-visible" : milestone.side === "left" ? "about-timeline-card-left-hidden" : "about-timeline-card-right-hidden"}`}>
-                  <div className={`bg-white/5 border border-white/10 p-5 sm:p-6 backdrop-blur-xl hover:bg-white/10 hover:border-cyan-400/30 transition-all ${milestone.highlight ? "bg-gradient-to-br from-teal-600/20 to-cyan-600/20 border-cyan-400/50 md:scale-105" : ""}`}>
-                    <div className={`text-2xl font-bold mb-2 ${milestone.highlight ? "text-cyan-400" : "text-teal-400"}`}>
-                      {milestone.year}
+
+          <div className="relative max-w-3xl mx-auto">
+            <div className="about-timeline-line" aria-hidden />
+            <ul className="space-y-5 md:space-y-6 list-none">
+              {MILESTONES.map((m, idx) => (
+                <li
+                  key={m.year}
+                  className={`about-timeline-item ${
+                    timelineVisible ? "is-visible" : ""
+                  } ${m.highlight ? "is-highlight" : ""}`}
+                  style={{ transitionDelay: `${idx * 90}ms` }}
+                >
+                  <span className="about-timeline-dot" aria-hidden />
+                  <article className="insight-card about-timeline-card">
+                    <span className="insight-card-sheen" aria-hidden />
+                    <div className="relative z-10">
+                      <div className="text-champagne font-bold text-lg mb-1">
+                        {m.year}
+                      </div>
+                      <h3 className="text-white font-semibold text-base mb-1.5">
+                        {m.title}
+                      </h3>
+                      <p className="text-stone-400 text-sm leading-relaxed">
+                        {m.desc}
+                      </p>
                     </div>
-                    <p className="text-sm text-gray-400">{milestone.desc}</p>
-                  </div>
-                </div>
-                {/* Timeline dot - hidden on mobile */}
-                <div className={`hidden md:block absolute left-1/2 -translate-x-1/2 w-6 h-6 ${milestone.highlight ? "w-8 h-8" : ""} ${isVisible ? milestone.highlight ? "bg-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.8)] animate-pulse" : "bg-teal-400 shadow-[0_0_15px_rgba(20,184,166,0.6)]" : "bg-gray-600 opacity-30"} rounded-full border-4 border-navy-900 z-10 transition-all duration-500`} style={{ top: '50%' }}></div>
-                <div className={`hidden md:block w-0 md:w-5/12 ${milestone.side === "right" ? "md:order-1" : ""}`}></div>
-              </div>
-            );
-          })}
-          
-          {/* Moving dot - hidden on mobile */}
-          {timelineVisible && timelineItemsVisible.length > 0 && (
-            <div 
-              className="hidden md:block absolute left-1/2 -translate-x-1/2 w-8 h-8 bg-cyan-400 rounded-full border-4 border-navy-900 shadow-[0_0_20px_rgba(34,211,238,0.8)] z-20 about-timeline-dot-moving"
-              style={{ 
-                top: `${Math.min(((timelineItemsVisible[timelineItemsVisible.length - 1] + 1) / 4) * 100, 100)}%`,
-                marginTop: '-16px',
-                transition: 'top 0.4s ease-out'
-              }}
-            ></div>
-          )}
-        </div>
-      </section>
-
-      {/* Why Inventech? */}
-      <section ref={whyRef} className="py-24 mb-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(20,184,166,0.08),transparent_50%)]"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_70%,rgba(34,211,238,0.05),transparent_50%)]"></div>
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <div className={`mb-12 ${whyVisible ? "about-why-title-visible" : "about-why-title-hidden"}`}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Why Inventech?
-            </h2>
-            <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-              Our core strengths that set us apart in the digital transformation landscape
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Settings, title: "AI-Infused Development", desc: "Empowering systems with predictive intelligence and automation.", color: "from-teal-600 to-teal-700" },
-              { icon: Building2, title: "Proven Industry Expertise", desc: "Decades of experience across GovTech, Healthcare, and Enterprise sectors.", color: "from-teal-600 to-teal-700" },
-              { icon: Lightbulb, title: "Human-Centric Design", desc: "Designing intuitive experiences that bridge tech and usability.", color: "from-teal-600 to-teal-700" },
-              { icon: Rocket, title: "Trusted Delivery", desc: "Precision, transparency, and measurable business impact.", color: "from-teal-600 to-teal-700" },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className={`bg-white/5 border border-white/10 p-8 backdrop-blur-xl hover:bg-white/10 hover:border-cyan-400/30 transition-all group ${whyVisible ? "about-why-card-visible" : "about-why-card-hidden"}`}
-                style={whyVisible ? { animationDelay: `${i * 0.15}s` } : {}}
-              >
-                <div className={`bg-gradient-to-br ${item.color} w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
-                  <item.icon className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-white font-bold text-lg mb-2">{item.title}</h3>
-                <p className="text-gray-400 text-sm">{item.desc}</p>
-              </div>
-            ))}
+                  </article>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* CEO Message - tablet: 2x2 grid for feature cards, contained layout */}
-      <section id="meet-our-leaders" ref={ceoRef} className="container mx-auto px-4 sm:px-6 mb-32 scroll-mt-24">
-        <div className={`text-center mb-10 md:mb-12 ${ceoVisible ? "about-ceo-title-visible" : "about-ceo-title-hidden"}`}>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-            Driven by Expertise. United by Innovation.
+      {/* Why Inventech */}
+      <section
+        ref={whyRef}
+        className="about-why-section relative overflow-hidden py-12 md:py-16"
+      >
+        <div className="about-section-shade-alt" aria-hidden />
+        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-2">
+            Why <span className="hero-heading-gold">Inventech?</span>
           </h2>
-          <p className="text-gray-300 text-base md:text-lg">
-            Meet the visionary leaders who drive our mission forward
+          <p className="text-stone-400 text-sm md:text-base mb-8 md:mb-10">
+            Core strengths that set us apart in digital transformation
           </p>
-        </div>
-        <div className="relative max-w-5xl mx-auto px-0 md:px-4">
-          {/* Left Arrow - less offset on tablet */}
-          <button
-            type="button"
-            onClick={() => setTestimonialIndex((i) => (i + testimonials.length - 1) % testimonials.length)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 lg:-translate-x-12 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors z-10"
-            aria-label="Previous testimonial"
+          <div
+            ref={whyGridRef}
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5"
           >
-            <svg className="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          
-          {/* Right Arrow */}
-          <button
-            type="button"
-            onClick={() => setTestimonialIndex((i) => (i + 1) % testimonials.length)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 lg:translate-x-12 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors z-10"
-            aria-label="Next testimonial"
-          >
-            <svg className="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-          
-          <div className={`bg-white/5 border border-white/10 backdrop-blur-xl p-6 md:p-10 lg:p-16 overflow-hidden ${ceoVisible ? "about-ceo-card-visible" : "about-ceo-card-hidden"}`}>
-          <div className="flex flex-col items-center text-center mb-6 md:mb-8">
-            <div className="w-28 h-28 md:w-32 md:h-32 rounded-full border border-cyan-400/50 overflow-hidden mb-4 md:mb-6 shadow-sm flex items-center justify-center bg-white/5">
-              {testimonials[testimonialIndex].image && !imageError ? (
-                <img
-                  src={testimonials[testimonialIndex].image}
-                  alt={testimonials[testimonialIndex].name}
-                  className="w-full h-full object-cover"
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <span className="text-3xl md:text-4xl font-bold text-cyan-400/80">
-                  {testimonials[testimonialIndex].name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
-                </span>
-              )}
-            </div>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-4 md:mb-6 max-w-2xl">
-              {testimonials[testimonialIndex].quote}
-            </p>
-            <div>
-              <div className="text-white font-bold text-lg md:text-xl mb-1">{testimonials[testimonialIndex].name}</div>
-              <div className="text-cyan-400 font-semibold">{testimonials[testimonialIndex].designation}</div>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 pt-6 md:pt-8 border-t border-white/10">
-            {[
-              { icon: InnovationFirst, label: "Innovation First", desc: "Leading with cutting-edge solutions" },
-              { icon: Transparency, label: "Transparency", desc: "Open communication and honest practices" },
-              { icon: Collaboration, label: "Collaboration", desc: "Partnership-driven approach" },
-              { icon: EthicalAI, label: "Ethical AI", desc: "Responsible technology development" },
-            ].map((item, i) => (
-              <div key={i} className="min-w-0 text-center">
-                <div className="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center mx-auto mb-2">
-                  <item.icon className="w-6 h-6 text-cyan-400" />
+            {WHY_ITEMS.map((item) => (
+              <article key={item.title} className="insight-card text-left">
+                <span className="insight-card-sheen" aria-hidden />
+                <div className="relative z-10 p-5 md:p-6">
+                  <div className="insight-icon-wrap mb-4">
+                    <item.icon className="w-5 h-5 text-champagne" />
+                  </div>
+                  <h3 className="text-white font-semibold text-base mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-stone-400 text-sm leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-                <div className="text-sm text-white font-semibold mb-1">{item.label}</div>
-                <div className="text-xs text-gray-400">{item.desc}</div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
-      </div>
       </section>
 
-      {/* CTA Section */}
-      <section ref={ctaRef} className="container mx-auto px-6 pb-16">
-        <div className={`bg-gradient-to-r from-white/5 to-transparent backdrop-blur-xl p-12 md:p-20 text-center relative overflow-hidden border border-white/10 shadow-2xl transition-all duration-1000 ${ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-          {/* Decorative blur effects */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 blur-[80px] rounded-full -z-10"></div>
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan-600/10 blur-[80px] rounded-full -z-10"></div>
-          
-          <div className="relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Let's Build the Future Together.
+      {/* Leaders */}
+      <section
+        id="meet-our-leaders"
+        ref={leadersRef}
+        className="about-leaders-section relative overflow-hidden py-12 md:py-16 scroll-mt-24"
+      >
+        <div className="about-section-shade" aria-hidden />
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div className="text-center mb-8 md:mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-white mb-2">
+              Driven by Expertise.{" "}
+              <span className="hero-heading-gold">United by Innovation.</span>
             </h2>
-            <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-              Partner with us to transform your digital vision into intelligent, scalable reality.
+            <p className="text-stone-400 text-sm md:text-base">
+              Meet the leaders who drive our mission forward
             </p>
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white px-8 py-3 font-semibold transition-all shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-105 mx-auto">
-              Start Your AI Journey
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+          </div>
+
+          <div
+            className={`insight-panel max-w-4xl mx-auto ${
+              leadersVisible ? "is-visible" : ""
+            }`}
+          >
+            <span className="insight-card-sheen" aria-hidden />
+            <div className="relative z-10 px-5 py-8 md:px-12 md:py-12">
+              <div className="flex items-center justify-between mb-6">
+                <button
+                  type="button"
+                  className="about-nav-btn"
+                  aria-label="Previous"
+                  onClick={() =>
+                    setTestimonialIndex(
+                      (i) => (i + TESTIMONIALS.length - 1) % TESTIMONIALS.length
+                    )
+                  }
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  className="about-nav-btn"
+                  aria-label="Next"
+                  onClick={() =>
+                    setTestimonialIndex((i) => (i + 1) % TESTIMONIALS.length)
+                  }
+                >
+                  →
+                </button>
+              </div>
+
+              <div className="flex flex-col items-center text-center">
+                <div className="about-leader-avatar mb-5">
+                  {t.image && !imageError ? (
+                    <img
+                      src={t.image}
+                      alt={t.name}
+                      onError={() => setImageError(true)}
+                    />
+                  ) : (
+                    <span className="text-2xl font-bold text-champagne">
+                      {t.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")
+                        .slice(0, 2)}
+                    </span>
+                  )}
+                </div>
+                <p className="text-stone-300 text-sm md:text-base leading-relaxed max-w-2xl mb-5 italic">
+                  “{t.quote}”
+                </p>
+                <div className="text-white font-semibold text-lg">{t.name}</div>
+                <div className="text-champagne text-sm font-medium mt-0.5">
+                  {t.designation}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-white/10">
+                {LEADER_VALUES.map((v) => (
+                  <div key={v.label} className="text-center">
+                    <div className="insight-icon-wrap mx-auto mb-2">
+                      <v.icon className="w-4 h-4 text-champagne" />
+                    </div>
+                    <div className="text-xs text-white font-semibold mb-0.5">
+                      {v.label}
+                    </div>
+                    <div className="text-[10px] text-stone-500">{v.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* CTA */}
+      <section
+        ref={ctaRef}
+        className="about-final-cta-section relative overflow-hidden py-10 md:py-14"
+      >
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <div
+            className={`services-final-cta-card relative overflow-hidden text-center ${
+              ctaVisible ? "is-visible" : ""
+            }`}
+          >
+            <span className="services-final-cta-sheen" aria-hidden />
+            <span
+              className="services-final-cta-glow services-final-cta-glow-a"
+              aria-hidden
+            />
+            <span
+              className="services-final-cta-glow services-final-cta-glow-b"
+              aria-hidden
+            />
+            <div className="relative z-10 px-6 py-10 md:px-14 md:py-14">
+              <h2 className="font-display text-3xl md:text-5xl font-semibold text-white mb-4">
+                Let's Build the{" "}
+                <span className="hero-heading-gold">Future</span> Together
+              </h2>
+              <p className="text-stone-400 max-w-xl mx-auto mb-8 text-sm md:text-base">
+                Partner with us to transform your digital vision into
+                intelligent, scalable reality.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 btn-luxury px-10 py-3.5 text-base font-bold hover:scale-105 active:scale-95"
+              >
+                Start Your AI Journey
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

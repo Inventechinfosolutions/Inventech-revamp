@@ -125,15 +125,15 @@ function ContactFormSection() {
     >
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-6 md:mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 md:mb-4">
+          <h2 className="section-heading mb-3">
             Let's Build the Future Together
           </h2>
-          <p className="text-gray-300 text-lg">
+          <p className="section-sub">
             Ready to transform your business with cutting-edge technology?
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6 glass p-6 md:p-10">
           <div className="grid md:grid-cols-2 gap-6">
             <div
               className={isVisible ? "animate-field-slide-up" : "opacity-0 translate-y-8"}
@@ -144,7 +144,7 @@ function ContactFormSection() {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-white/5 border border-cyan-400/25 text-white px-5 py-4 placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all"
+                className="w-full bg-white/[0.04] border border-white/15 text-white px-5 py-4 placeholder-stone-400 focus:outline-none focus:border-champagne/50 focus:bg-white/[0.07] transition-all"
                 required
               />
             </div>
@@ -157,7 +157,7 @@ function ContactFormSection() {
                 placeholder="Your Email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-white/5 border border-cyan-400/25 text-white px-5 py-4 placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all"
+                className="w-full bg-white/[0.04] border border-white/15 text-white px-5 py-4 placeholder-stone-400 focus:outline-none focus:border-champagne/50 focus:bg-white/[0.07] transition-all"
                 required
               />
             </div>
@@ -171,7 +171,7 @@ function ContactFormSection() {
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
               rows={5}
-              className="w-full bg-white/5 border border-cyan-400/25 text-white px-5 py-4 placeholder-gray-400 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all resize-none"
+              className="w-full bg-white/[0.04] border border-white/15 text-white px-5 py-4 placeholder-stone-400 focus:outline-none focus:border-champagne/50 focus:bg-white/[0.07] transition-all resize-none"
               required
             />
           </div>
@@ -182,7 +182,7 @@ function ContactFormSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-semibold py-4 transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/30 border border-cyan-400/30 hover:border-cyan-400/60 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full btn-luxury disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>
@@ -201,18 +201,18 @@ function ContactFormSection() {
             aria-labelledby="success-title"
           >
             <div
-              className="contact-success-popup bg-navy-900 border border-cyan-400/30 rounded-2xl p-8 max-w-sm w-full shadow-2xl shadow-cyan-500/10 text-center"
+              className="contact-success-popup glass-strong p-8 max-w-sm w-full text-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-5 ring-4 ring-green-500/30">
-                <Check className="w-10 h-10 text-green-400" strokeWidth={2.5} />
+              <div className="w-20 h-20 bg-champagne/15 flex items-center justify-center mx-auto mb-5 border border-champagne/30">
+                <Check className="w-10 h-10 text-champagne" strokeWidth={2.5} />
               </div>
-              <h3 id="success-title" className="text-2xl font-bold text-white mb-2">Success!</h3>
-              <p className="text-gray-300 mb-6">Your enquiry has been sent successfully. We'll get back to you soon.</p>
+              <h3 id="success-title" className="font-display text-3xl font-semibold text-white mb-2">Success!</h3>
+              <p className="text-stone-300 mb-6">Your enquiry has been sent successfully. We'll get back to you soon.</p>
               <button
                 type="button"
                 onClick={() => setShowSuccessModal(false)}
-                className="w-full bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-500 hover:to-cyan-500 text-white font-bold py-3.5 rounded-xl transition-all hover:shadow-lg hover:shadow-cyan-500/20"
+                className="w-full btn-luxury"
               >
                 OK
               </button>
@@ -251,18 +251,19 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen bg-navy-900 text-white selection:bg-cyan-400 selection:text-navy-900 overflow-x-hidden relative">
-        {/* Animated Background - Perfect Fit & Premium Clarity */}
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#020d0f]">
+      <div className="min-h-screen bg-navy-900 text-white selection:bg-champagne/40 selection:text-white overflow-x-clip relative font-sans">
+        {/* Luxury ambient backdrop */}
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0a0a0b]">
           <img
             src="/premium-tech-bg.jpg"
-            alt="Premium Tech Background"
-            className="w-full h-full object-cover scale-[1.15] animate-slow-drift opacity-35 mix-blend-screen saturate-[0.35] brightness-[0.85] contrast-105 transition-all duration-1000"
+            alt=""
+            aria-hidden
+            className="w-full h-full object-cover scale-[1.12] animate-slow-drift opacity-25 saturate-[0.3] brightness-[0.55] contrast-105"
           />
-          {/* Subtle depth and glow overlays */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#020d0f]/75 via-[#020d0f]/20 to-[#020d0f]/90 z-[1]"></div>
-          <div className="absolute inset-0 bg-[#020d0f]/35 z-[2]"></div>
-          <div className="absolute inset-0 bg-teal-400/4 mix-blend-overlay z-[3]"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0b]/80 via-[#0a0a0b]/45 to-[#0a0a0b]/95 z-[1]" />
+          <div className="absolute inset-0 bg-[#0a0a0b]/40 z-[2]" />
+          <div className="absolute top-[-10%] right-[-5%] h-[480px] w-[480px] rounded-full bg-champagne/[0.07] blur-[140px] z-[3]" />
+          <div className="absolute bottom-[-15%] left-[-10%] h-[420px] w-[420px] rounded-full bg-white/[0.04] blur-[120px] z-[3]" />
         </div>
 
         <div className="relative z-10 flex flex-col min-h-screen">

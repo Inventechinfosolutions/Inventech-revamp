@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>BIJAK</title>
+  <circle cx="32" cy="34" r="22" stroke="#000" stroke-width="2.5" fill="none"/>
+  <path stroke="#000" stroke-width="2" stroke-linecap="round" fill="none"
+    d="M18 22c4-6 10-10 14-12 2 4 2 8 0 12"/>
+  <path stroke="#000" stroke-width="2" stroke-linecap="round" fill="none" d="M22 16c3-2 6-3 8-3"/>
+  <path stroke="#000" stroke-width="2" stroke-linecap="round" fill="none" d="M20 20c3-2 6-3 9-3"/>
+  <rect x="22" y="28" width="12" height="16" rx="1.5" stroke="#000" stroke-width="2" fill="none"/>
+  <path stroke="#000" stroke-width="2" fill="none" d="M22 30h-2M22 34h-2M22 38h-2M22 42h-2"/>
+  <path stroke="#000" stroke-width="2" stroke-linejoin="round" fill="none" d="M30 30l10 2v12l-6-1V30"/>
+  <path stroke="#000" stroke-width="2" stroke-linecap="round" fill="none" d="M42 26v20M40 28h4M39 46l3 4 3-4"/>
+</svg>

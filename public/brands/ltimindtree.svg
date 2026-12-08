@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>LTIMindtree</title>
+  <path fill="#000" d="M6 12h10v26c0 3 1.4 4.6 4.2 4.6H28v9H19C11.2 51.6 6 46.2 6 38.2V12z"/>
+  <path fill="#000" d="M32 12h10v39.6H32z"/>
+  <path fill="#000" d="M46 12h11l9.5 39.6h-10.5l-1.6-7.2H43.6L42 51.6H31.5L46 12zm8 24.5l-2.7-12.5-2.7 12.5H54z"/>
+</svg>

@@ -1,128 +1,291 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const metrics = [
-  { value: "4M+", label: "Citizens impacted through GovTech systems", numeric: 4, suffix: "M+", multiplier: 1000000 },
-  { value: "70%", label: "Operational efficiency improvement for clients", numeric: 70, suffix: "%", multiplier: 1 },
-  { value: "30+", label: "Projects executed local & globally", numeric: 30, suffix: "+", multiplier: 1 },
-  { value: "600+", label: "Skilled Talent Pool for Managed Service Offering", numeric: 600, suffix: "+", multiplier: 1 },
+  {
+    value: "4M+",
+    labelWhite: "Citizens impacted through",
+    labelGold: "GovTech systems",
+  },
+  {
+    value: "70%",
+    labelWhite: "Operational efficiency improvement",
+    labelGold: "for clients",
+  },
+  {
+    value: "30+",
+    labelWhite: "Projects executed",
+    labelGold: "local & globally",
+  },
+  {
+    value: "600+",
+    labelWhite: "Skilled Talent Pool for",
+    labelGold: "Managed Service Offering",
+  },
 ];
 
+const FLY_COUNT = 32;
+const FLY_POOL = [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "4M",
+  "70",
+  "30",
+  "600",
+  "%",
+  "+",
+  "M+",
+];
+
+function buildFlyers() {
+  return Array.from({ length: FLY_COUNT }, (_, i) => ({
+    id: i,
+    text: FLY_POOL[i % FLY_POOL.length],
+    left: 4 + ((i * 37) % 92),
+    top: 8 + ((i * 53) % 78),
+    size: 0.75 + ((i * 17) % 40) / 40,
+    drift: 10 + (i % 5) * 6,
+  }));
+}
+
+function centerPercent(el: HTMLElement, stage: HTMLElement) {
+  const s = stage.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  return {
+    left: ((r.left + r.width / 2 - s.left) / s.width) * 100,
+    top: ((r.top + r.height / 2 - s.top) / s.height) * 100,
+  };
+}
+
 export default function Metrics() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [animationKey, setAnimationKey] = useState(0);
-  const [counters, setCounters] = useState<number[]>([0, 0, 0, 0]);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const animationTimersRef = useRef<ReturnType<typeof setInterval>[]>([]);
+  const reduced = usePrefersReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const flyLayerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const flyers = useMemo(() => buildFlyers(), []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Clear any existing timers
-            animationTimersRef.current.forEach(timer => clearInterval(timer));
-            animationTimersRef.current = [];
-            
-            setIsVisible(false);
-            // Reset counters
-            setCounters([0, 0, 0, 0]);
-            
-            // Force re-render to restart animation
-            setTimeout(() => {
-              setAnimationKey(prev => prev + 1);
-              setIsVisible(true);
-              
-              // Start counter animations for each metric
-              metrics.forEach((metric, idx) => {
-                const duration = 2000; // 2 seconds
-                const steps = 60;
-                const increment = metric.numeric / steps;
-                const stepDuration = duration / steps;
-                
-                let currentStep = 0;
-                const timer = setInterval(() => {
-                  currentStep++;
-                  setCounters(prev => {
-                    const newCounters = [...prev];
-                    const newValue = Math.min(increment * currentStep, metric.numeric);
-                    newCounters[idx] = newValue;
-                    return newCounters;
-                  });
-                  
-                  if (currentStep >= steps) {
-                    clearInterval(timer);
-                    setCounters(prev => {
-                      const newCounters = [...prev];
-                      newCounters[idx] = metric.numeric;
-                      return newCounters;
-                    });
-                    // Remove timer from ref
-                    animationTimersRef.current = animationTimersRef.current.filter(t => t !== timer);
-                  }
-                }, stepDuration);
-                
-                animationTimersRef.current.push(timer);
-              });
-            }, 50);
-          } else {
-            setIsVisible(false);
-            // Clear timers when section is not visible
-            animationTimersRef.current.forEach(timer => clearInterval(timer));
-            animationTimersRef.current = [];
-          }
-        });
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "0px 0px -50px 0px",
-      }
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    const flyLayer = flyLayerRef.current;
+    const grid = gridRef.current;
+    if (!section || !stage || !flyLayer || !grid) return;
+
+    const cardEls = gsap.utils.toArray<HTMLElement>(
+      grid.querySelectorAll(".metrics-card")
+    );
+    const valueEls = gsap.utils.toArray<HTMLElement>(
+      grid.querySelectorAll(".metrics-card-value")
+    );
+    const flyEls = gsap.utils.toArray<HTMLElement>(
+      flyLayer.querySelectorAll(".metrics-fly-num")
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+    if (reduced) {
+      gsap.set(flyEls, { opacity: 0 });
+      gsap.set(cardEls, { opacity: 1, y: 0, scale: 1 });
+      gsap.set(valueEls, { opacity: 1, scale: 1 });
+      return;
     }
 
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-      // Cleanup timers on unmount
-      animationTimersRef.current.forEach(timer => clearInterval(timer));
-      animationTimersRef.current = [];
-    };
-  }, []);
+    gsap.set(cardEls, { opacity: 0, y: 70, scale: 0.88 });
+    gsap.set(valueEls, { opacity: 0, scale: 0.6 });
+    gsap.set(flyEls, { opacity: 0, x: 0, y: 0, scale: 1 });
+
+    const ctx = gsap.context(() => {
+      const floatTweens = flyEls.map((el, i) => {
+        const amp = flyers[i]?.drift ?? 16;
+        return gsap.to(el, {
+          y: `+=${amp}`,
+          x: `+=${(i % 2 === 0 ? 1 : -1) * (8 + (i % 4) * 3)}`,
+          duration: 2.2 + (i % 5) * 0.35,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: (i % 7) * 0.12,
+          paused: true,
+        });
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 68%",
+          toggleActions: "restart none none reverse",
+          onReverseComplete: () => {
+            floatTweens.forEach((t) => t.pause(0));
+            gsap.set(flyEls, { opacity: 0, x: 0, y: 0, scale: 1, clearProps: "left,top" });
+            flyers.forEach((f, i) => {
+              if (flyEls[i]) {
+                flyEls[i].style.left = `${f.left}%`;
+                flyEls[i].style.top = `${f.top}%`;
+              }
+            });
+          },
+        },
+      });
+
+      // Numbers appear + start floating
+      tl.add(() => {
+        floatTweens.forEach((t) => t.play(0));
+      }, 0);
+
+      tl.to(
+        flyEls,
+        {
+          opacity: (i) => (i % 5 === 0 ? 0.95 : 0.4 + (i % 4) * 0.12),
+          duration: 0.14,
+          stagger: { each: 0.006, from: "random" },
+          ease: "power2.out",
+        },
+        0
+      );
+
+      // Brief float, then land
+      tl.to({}, { duration: 0.1 });
+
+      cardEls.forEach((card, idx) => {
+        const at = tl.duration();
+        const valueEl = valueEls[idx];
+        const assigned = flyEls.filter((_, fi) => fi % cardEls.length === idx);
+
+        // Card lands
+        tl.to(
+          card,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.2,
+            ease: "power3.out",
+          },
+          at
+        );
+
+        // Pause ambient float, then dive into the value slot
+        tl.add(() => {
+          assigned.forEach((fly) => {
+            const tw = floatTweens[flyEls.indexOf(fly)];
+            tw?.pause();
+            gsap.set(fly, { x: 0, y: 0 });
+            const pos = centerPercent(fly, stage);
+            fly.style.left = `${pos.left}%`;
+            fly.style.top = `${pos.top}%`;
+          });
+        }, at);
+
+        tl.to(
+          assigned,
+          {
+            left: () => `${centerPercent(valueEl, stage).left}%`,
+            top: () => `${centerPercent(valueEl, stage).top}%`,
+            scale: 0.4,
+            opacity: 0.2,
+            duration: 0.18,
+            stagger: 0.01,
+            ease: "power2.in",
+          },
+          at + 0.02
+        );
+
+        // Metric value lands
+        tl.to(
+          valueEl,
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.14,
+            ease: "back.out(1.5)",
+          },
+          at + 0.12
+        );
+
+        tl.to(
+          assigned,
+          {
+            opacity: 0,
+            scale: 0,
+            duration: 0.08,
+            ease: "power1.in",
+          },
+          at + 0.16
+        );
+      });
+
+      // Leftover floaters fade
+      tl.add(() => {
+        floatTweens.forEach((t) => t.pause());
+      });
+      tl.to(flyEls, {
+        opacity: 0,
+        duration: 0.1,
+        ease: "power1.out",
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, [reduced, flyers]);
 
   return (
-    <section ref={sectionRef} className="py-8 md:py-20 container mx-auto px-6 relative z-10">
-      <div className="text-center relative z-10 mb-6 md:mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-2 md:mb-4">
-          Proof Through Metrics
-        </h2>
-        <p className="text-cyan-300 mb-8 md:mb-16 opacity-90 text-lg">
-          Measurable impact across digital transformation projects
-        </p>
+    <section
+      ref={sectionRef}
+      className="metrics-section py-10 md:py-20 container mx-auto px-6 relative z-10"
+    >
+      <div ref={stageRef} className="metrics-stage relative z-10">
+        <div className="text-center mb-8 md:mb-12 relative z-[2]">
+          <h2 className="section-heading mb-3">
+            <span className="text-white">Proof Through</span>{" "}
+            <span className="metrics-heading-gold">Metrics</span>
+          </h2>
+          <p className="section-sub metrics-sub mb-8 md:mb-14">
+            Measurable impact across{" "}
+            <span className="metrics-sub-gold">digital transformation</span>{" "}
+            projects
+          </p>
+        </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {metrics.map((metric, idx) => (
-            <div
-              key={`${idx}-${animationKey}`}
-              className={`enhanced-metric-card p-8 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-xl border border-cyan-400/25 hover:bg-white/10 hover:border-cyan-400/50 transition-all group home-metric-card ${
-                isVisible
-                  ? idx < 2
-                    ? "metric-card-left-visible"
-                    : "metric-card-right-visible"
-                  : "metric-card-center-hidden"
-              }`}
-              style={isVisible ? { animationDelay: `${idx * 0.15}s` } : {}}
+        <div ref={flyLayerRef} className="metrics-fly-layer" aria-hidden>
+          {flyers.map((f) => (
+            <span
+              key={f.id}
+              className="metrics-fly-num"
+              style={{
+                left: `${f.left}%`,
+                top: `${f.top}%`,
+                fontSize: `${0.7 + f.size * 0.85}rem`,
+              }}
             >
-              {/* Animated gradient border on hover */}
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-sky-500/0 to-teal-500/0 group-hover:from-cyan-500/20 group-hover:via-sky-500/20 group-hover:to-teal-500/20 transition-all duration-500 pointer-events-none z-0"></div>
-              
-              <div className="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors relative z-10">
-                {`${Math.floor(counters[idx])}${metric.suffix}`}
+              {f.text}
+            </span>
+          ))}
+        </div>
+
+        <div
+          ref={gridRef}
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 relative z-[2]"
+        >
+          {metrics.map((metric) => (
+            <div key={metric.value} className="metrics-card group">
+              <span className="metrics-card-sheen" aria-hidden />
+              <div className="metrics-card-value font-display text-4xl md:text-5xl font-semibold relative z-10">
+                <span className="metrics-value-white">{metric.value}</span>
               </div>
-              <div className="text-sm text-cyan-200 group-hover:text-cyan-100 transition-colors relative z-10">
-                {metric.label}
+              <div className="text-sm relative z-10 leading-relaxed max-w-[14rem]">
+                <span className="text-stone-400">{metric.labelWhite} </span>
+                <span className="metrics-label-gold">{metric.labelGold}</span>
               </div>
             </div>
           ))}
